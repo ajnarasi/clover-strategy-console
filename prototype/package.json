@@ -1,0 +1,25 @@
+{
+  "name": "clover-agent-console",
+  "version": "0.1.0",
+  "private": true,
+  "description": "CloverAgent — embedding agentic e-commerce into Clover to grow card-not-present volume. Executive console + live agent-checkout demo.",
+  "scripts": {
+    "dev": "next dev -p 5187",
+    "build": "next build",
+    "start": "next start -p 5187",
+    "lint": "next lint"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.40.1",
+    "next": "15.5.4",
+    "react": "19.0.0",
+    "react-dom": "19.0.0",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.5",
+    "@types/react": "^19.0.7",
+    "@types/react-dom": "^19.0.3",
+    "typescript": "^5.7.3"
+  }
+}

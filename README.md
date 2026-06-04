@@ -1,0 +1,66 @@
+# CloverAgent — Embedding Agentic E-Commerce into Clover to Grow CNP
+
+Executive pitch pack + working console for Clover (Fiserv) leadership. Owner: **Ajay Narasimmamoorthy**.
+
+> **Two engines, one goal — grow Clover card-not-present volume:**
+> 1. **Demand** — make the existing ~910K merchant base transactable by AI agents (ChatGPT/Gemini/Copilot), with zero merchant work. *In the agent channel, Clover is a no-show; we make it the default.*
+> 2. **Supply — Foundry, the Clover Integration Agent** — a CLI-driven, vertical-aware agent that stands up brand-new online stores for Clover's POS-only merchants, each born card-not-present and agent-ready.
+
+> **Platform note:** Clover runs on **its own payment stack** (`clover.js`, `/v1/charges`, Apple/Google Pay, ACH) and is a **separate Fiserv platform from CommerceHub/Carat** — it does **not** use CommerceHub APIs. Auth/fraud/settlement here are Clover's own rails; only the network agentic credentials (Visa/MC) and open standards (ACP/AP2) are partnered.
+
+> **Confirm before the room:** a few figures carry MED/FLAG confidence (Clover 910K/$300B, AOV, agentic auth uplift, agentic TAM, Clover `/v3↔/v1` reconciliation, Online-Ordering domain/theme support, HIPAA scope). Flagged inline and in `RESEARCH-BRIEF.md` + the console `/roadmap` tab.
+
+## What's in the pack
+
+| File | What it is |
+|---|---|
+| **EXEC-MEMO.md** | Start here. The demand-side decision memo (six-question frame) + the ask. |
+| **INTEGRATION-AGENT.md** | The supply-side pitch — Foundry, the Clover Integration Agent. |
+| **PITCH.md** | The plain-language demand-side pitch. |
+| **PRD.md** | Requirements: the MVP primitives, the agents, per-flow RACI, phasing + the Foundry section. |
+| **RESEARCH-BRIEF.md** | Confidence-flagged facts + sources (agentic stack, Clover APIs, competitors). |
+| **business-panel-analysis.md** | 9-expert critique (Christensen, Porter, Drucker, Godin, Kim&Mauborgne, Collins, Taleb, Meadows, Doumont). |
+| **KARPATHY-LOOP.md** | The build → eval → iterate log + residual flags. |
+| **PRESENTER-GUIDE.md** | The talk track — present cold in ~14 min, one section per tab. |
+| **prototype/** | The interactive Next.js console (the working demos). |
+| **prototype/design.md** | The console design spec (v2 "command deck"). |
+
+## Run the console
+
+```bash
+cd prototype
+npm install
+npm run dev      # → http://localhost:5187
+```
+
+Registered in `.claude/launch.json` as **clover-agent-console** (port 5187). Production build: `npm run build` (clean, TS strict, ~102–112 kB First Load JS).
+
+**Optional — make the 2 real agents call Claude live:** set `ANTHROPIC_API_KEY` in `prototype/.env.local`. Without it, the `/agents` "Run this agent" buttons return the validated golden fixture (so a live demo never breaks).
+
+## Deploy (Vercel)
+
+Repo: [github.com/ajnarasi/clover-strategy-console](https://github.com/ajnarasi/clover-strategy-console). **Vercel is sufficient — no Render needed** (the only server-side piece is the `/api/agents/[id]` route, which runs as a Vercel function).
+
+1. In Vercel → **Add New Project → Import** this repo.
+2. Set **Root Directory = `prototype`** (the Next.js app lives in the subfolder; the repo root holds the strategy docs).
+3. (Optional) add `ANTHROPIC_API_KEY` under **Settings → Environment Variables** to enable the live agents.
+4. Deploy. Framework auto-detects as Next.js. Demo stores render at `/store/<vertical>`; the Foundry result links to them.
+
+Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to `prototype` / run from it, and add the env var when prompted).
+
+## Console tabs (two tracks)
+
+**Agentic demand:** `01 No-Show` · `02 Thesis (PayFac-underneath)` · `03 How It Works` · `04 Live Demo` (agent-checkout simulator) · `05 Agent Suite` (7 agents; 2 real) · `06 Merchant Cockpit` · `07 CNP Model` (interactive) · `08 Landscape` · `09 Build vs Partner` (interactive) · `10 Roadmap & Ask`.
+**Storefront supply:** `11 Foundry` (the Integration Agent) · `12 Launch` (the live `clover init` CLI build simulator).
+
+## Headline facts (HIGH confidence — full sourcing in RESEARCH-BRIEF.md)
+
+- Fiserv signed agentic deals with **Visa** (Trusted Agent Protocol / Intelligent Commerce) **and Mastercard** (Agent Pay), Dec 22 2025 — the Visa release **names Clover**.
+- **Shopify** turned Agentic Storefronts on by default for US merchants (Mar 2026); AI orders ~11× YoY.
+- **ACP** (OpenAI + Stripe) is open + PSP-agnostic; **Google AP2** anchors payments in signed Intent/Cart mandates.
+- Clover has the full CNP stack (own gateway: clover.js, /v1/charges, hosted checkout, OAuth2 v2 + PKCE, webhooks, Online Ordering, App Market) but **no agent-facing product feed** — the demand-side gap.
+- Clover ships e-commerce **primitives, not a store** — two API planes (`/v3` data ↔ `/v1` money) that don't reconcile, no themed website builder / native shipping / tax engine — the supply-side gap Foundry fills.
+
+## Design
+
+Futuristic "command deck", Clover green. Next.js 15 App Router + React 19, TypeScript strict, hand-coded OKLCH tokens, blueprint grid + corner-bracket HUD framing. Fonts: **Sora** (display/body) · **Orbitron** (numerals/wordmark) · **IBM Plex Mono** (labels/terminal). WCAG 2.2 AA (focus-visible, reduced-motion, no-autoplay, aria-live, contrast ≥ 4.5:1).

@@ -1,0 +1,29 @@
+# dependencies
+prototype/node_modules/
+node_modules/
+
+# next.js
+prototype/.next/
+prototype/out/
+prototype/build/
+
+# env / secrets (never commit)
+.env
+.env.*
+!.env.example
+prototype/.env
+prototype/.env.*
+!prototype/.env.example
+
+# harness-local config (not part of the public console)
+.claude/
+
+# misc
+.DS_Store
+*.pem
+*.log
+npm-debug.log*
+.vercel
+prototype/.vercel
+*.tsbuildinfo
+prototype/next-env.d.ts

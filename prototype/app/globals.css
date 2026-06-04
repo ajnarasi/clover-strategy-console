@@ -1,0 +1,224 @@
+/* ============================================================================
+   CloverAgent console — design system v2: "command deck"
+   Direction: futuristic HUD / terminal, Clover green. Deep canvas, blueprint
+   grid + scanlines, corner-bracket framing, sharp edges, phosphor-green glow.
+   Fonts: Sora (display + body), Orbitron (numerals + wordmark), IBM Plex Mono
+   (labels / terminal). WCAG 2.2 AA throughout.
+   ============================================================================ */
+
+:root {
+  /* ---- surfaces ---- */
+  --bg: oklch(13% 0.022 158);
+  --bg-deep: oklch(10% 0.018 158);
+  --raised: oklch(17% 0.024 160);
+  --glass: oklch(19% 0.026 160 / 0.5);
+  --glass-strong: oklch(22% 0.028 160 / 0.72);
+  --hairline: oklch(80% 0.06 160 / 0.13);
+  --hairline-strong: oklch(84% 0.08 162 / 0.3);
+
+  /* ---- brand + semantic accents ---- */
+  --green: oklch(76% 0.2 150);            /* Clover green — primary action / phosphor */
+  --green-bright: oklch(84% 0.21 148);
+  --green-dim: oklch(62% 0.15 150);
+  --teal: oklch(80% 0.14 192);            /* agent channel / new CNP lane */
+  --teal-bright: oklch(87% 0.15 192);
+  --amber: oklch(83% 0.16 80);            /* caution / flag */
+  --red: oklch(67% 0.21 25);              /* decline / risk */
+  --violet: oklch(72% 0.16 285);          /* external agent platforms */
+
+  /* ---- text ---- */
+  --text: oklch(97% 0.005 160);
+  --text-dim: oklch(80% 0.02 160);
+  --text-faint: oklch(65% 0.025 160);
+  --text-mute: oklch(55% 0.03 160);
+
+  /* ---- typography ---- */
+  --font-display: var(--font-sora), system-ui, sans-serif;
+  --font-body: var(--font-sora), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-numeral: var(--font-orbitron), var(--font-sora), system-ui, sans-serif;
+
+  --text-micro: clamp(0.64rem, 0.6rem + 0.18vw, 0.72rem);
+  --text-sm: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
+  --text-base: clamp(0.95rem, 0.9rem + 0.3vw, 1.04rem);
+  --text-lg: clamp(1.1rem, 1.02rem + 0.4vw, 1.3rem);
+  --text-h3: clamp(1.3rem, 1.1rem + 0.95vw, 1.8rem);
+  --text-h2: clamp(1.7rem, 1.2rem + 2.4vw, 3rem);
+  --text-h1: clamp(2.3rem, 1.35rem + 4.6vw, 4.8rem);
+  --text-hero: clamp(2.7rem, 1rem + 7.4vw, 7.2rem);
+
+  /* ---- rhythm — sharper, more futuristic ---- */
+  --space-section: clamp(3.5rem, 2.5rem + 5vw, 8rem);
+  --radius-s: 2px;
+  --radius-m: 4px;
+  --radius-l: 8px;
+  --radius-xl: 12px;
+  --maxw: 1280px;
+
+  /* ---- motion ---- */
+  --dur-fast: 150ms;
+  --dur-normal: 300ms;
+  --dur-slow: 520ms;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+
+  --glow: 0 0 24px -6px oklch(76% 0.2 150 / 0.55);
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  overflow-x: hidden;
+}
+
+/* ---------- ambient layers (blueprint grid + aurora + scanlines) ---------- */
+.grid-bg {
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  background-image:
+    linear-gradient(oklch(80% 0.08 160 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(80% 0.08 160 / 0.05) 1px, transparent 1px);
+  background-size: 56px 56px;
+  mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 85%);
+  -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 85%);
+}
+.aurora {
+  position: fixed; inset: -25% -10% auto -10%; height: 95vh; z-index: 0; pointer-events: none;
+  filter: blur(80px) saturate(1.15); opacity: 0.42;
+  background:
+    radial-gradient(38% 48% at 16% 16%, oklch(76% 0.2 150 / 0.5), transparent 70%),
+    radial-gradient(36% 44% at 84% 10%, oklch(80% 0.14 192 / 0.4), transparent 70%),
+    radial-gradient(44% 50% at 60% 62%, oklch(72% 0.16 285 / 0.22), transparent 72%);
+  animation: aurora-drift 28s ease-in-out infinite alternate;
+}
+@keyframes aurora-drift {
+  from { transform: translate3d(-3%, -2%, 0) scale(1.03); }
+  to   { transform: translate3d(4%, 3%, 0) scale(1.12); }
+}
+
+main, header, footer { position: relative; z-index: 1; }
+
+a { color: var(--teal-bright); text-decoration: none; }
+a:hover { text-decoration: underline; }
+
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; margin: 0; }
+h1 { font-size: var(--text-h1); }
+h2 { font-size: var(--text-h2); }
+h3 { font-size: var(--text-h3); letter-spacing: -0.015em; }
+p { margin: 0 0 1rem; }
+
+::selection { background: var(--green); color: oklch(13% 0.02 158); }
+
+/* ---------- layout helpers ---------- */
+.wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.6rem); }
+.section { padding-block: var(--space-section); }
+.stack > * + * { margin-top: 1rem; }
+.grid { display: grid; gap: clamp(0.9rem, 2vw, 1.4rem); }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.grid-4 { grid-template-columns: repeat(4, 1fr); }
+@media (max-width: 900px) { .grid-3, .grid-4 { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .grid-2, .grid-3, .grid-4 { grid-template-columns: 1fr; } }
+
+/* ---------- eyebrow — bracketed mono HUD label ---------- */
+.eyebrow {
+  font-family: var(--font-mono);
+  font-size: var(--text-micro);
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--green-bright);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+}
+.eyebrow::before { content: "["; color: var(--teal); font-weight: 700; }
+.eyebrow::after  { content: "]"; color: var(--teal); font-weight: 700; }
+
+/* ---------- card — sharp glass panel ---------- */
+.card {
+  position: relative;
+  background: var(--glass);
+  backdrop-filter: blur(14px) saturate(1.2);
+  -webkit-backdrop-filter: blur(14px) saturate(1.2);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius-l);
+  padding: clamp(1.1rem, 2.4vw, 1.8rem);
+  transition: transform var(--dur-normal) var(--ease), box-shadow var(--dur-normal) var(--ease), border-color var(--dur-normal) var(--ease);
+}
+.card.hover:hover { transform: translateY(-4px); border-color: oklch(76% 0.2 150 / 0.5); box-shadow: var(--glow); }
+.card.pad-lg { padding: clamp(1.6rem, 3vw, 2.6rem); }
+
+/* corner-bracket framing — the HUD motif */
+.frame { position: relative; }
+.frame::before, .frame::after {
+  content: ""; position: absolute; width: 14px; height: 14px; pointer-events: none;
+  border-color: var(--green); border-style: solid; opacity: 0.8;
+}
+.frame::before { top: -1px; left: -1px; border-width: 1.5px 0 0 1.5px; }
+.frame::after  { bottom: -1px; right: -1px; border-width: 0 1.5px 1.5px 0; }
+
+/* ---------- pills / tags ---------- */
+.pill {
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  font-family: var(--font-mono); font-size: var(--text-micro);
+  font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase;
+  padding: 0.26rem 0.58rem; border-radius: var(--radius-s);
+  border: 1px solid var(--hairline-strong); color: var(--text-dim);
+  background: oklch(20% 0.02 160 / 0.5);
+}
+.pill.green { color: var(--green-bright); border-color: oklch(76% 0.2 150 / 0.45); background: oklch(76% 0.2 150 / 0.1); }
+.pill.teal  { color: var(--teal-bright); border-color: oklch(80% 0.14 192 / 0.45); background: oklch(80% 0.14 192 / 0.1); }
+.pill.amber { color: var(--amber); border-color: oklch(83% 0.16 80 / 0.45); background: oklch(83% 0.16 80 / 0.1); }
+.pill.red   { color: oklch(80% 0.16 25); border-color: oklch(67% 0.21 25 / 0.5); background: oklch(67% 0.21 25 / 0.12); }
+.pill.violet{ color: oklch(83% 0.13 285); border-color: oklch(72% 0.16 285 / 0.45); background: oklch(72% 0.16 285 / 0.1); }
+
+/* ---------- buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+  font-family: var(--font-mono); font-size: var(--text-sm); font-weight: 600;
+  letter-spacing: 0.04em; text-transform: uppercase;
+  padding: 0.7rem 1.3rem; border-radius: var(--radius-m);
+  border: 1px solid var(--hairline-strong); background: var(--glass-strong);
+  color: var(--text); cursor: pointer;
+  transition: transform var(--dur-fast) var(--ease), border-color var(--dur-fast), box-shadow var(--dur-fast);
+}
+.btn:hover { transform: translateY(-2px); border-color: var(--green); box-shadow: var(--glow); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+.btn.primary {
+  background: linear-gradient(120deg, var(--green), var(--teal));
+  color: oklch(13% 0.02 158); border-color: transparent; font-weight: 700;
+}
+.btn.primary:hover { box-shadow: 0 14px 38px -14px oklch(80% 0.16 170 / 0.7); }
+
+/* ---------- text utilities ---------- */
+.dim { color: var(--text-dim); }
+.faint { color: var(--text-faint); }
+.mono { font-family: var(--font-mono); }
+.numeral { font-family: var(--font-numeral); font-weight: 700; letter-spacing: -0.01em; }
+.lead { font-size: var(--text-lg); color: var(--text-dim); line-height: 1.55; }
+.gradient-text {
+  background: linear-gradient(105deg, var(--green-bright), var(--teal-bright) 58%, var(--violet));
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.tnum { font-variant-numeric: tabular-nums; }
+
+/* ---------- scroll reveal ---------- */
+.reveal { opacity: 0; transform: translateY(16px); transition: opacity var(--dur-slow) var(--ease), transform var(--dur-slow) var(--ease); }
+.reveal.in { opacity: 1; transform: none; }
+
+/* ---------- focus + reduced motion (a11y) ---------- */
+:focus-visible { outline: 2px solid var(--green-bright); outline-offset: 2px; border-radius: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; scroll-behavior: auto !important; }
+  .aurora { animation: none; }
+  .reveal { opacity: 1; transform: none; }
+}
