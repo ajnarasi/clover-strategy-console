@@ -265,6 +265,22 @@ export const VERTICALS: Vertical[] = [
       { name: "$250", priceCents: 25000, meta: "Sponsor a monitor" },
     ],
   },
+  {
+    id: "automotive", label: "Automotive services", glyph: "⬢", tone: "amber", tier: 3, archetype: "booking",
+    fit: TIER_FIT[3], fitNote: "Payments/invoicing native; scheduling + estimate approval are the Foundry/App-Market layer.",
+    sample: { name: "Summit Auto Care", location: "Reno, NV", tagline: "Service & repair" },
+    storeKind: "Service booking site", catalogLabel: "Book service",
+    storePages: ["Service menu", "Vehicle / VIN", "Appointment", "Estimate approval", "Pay"],
+    fulfillment: "Appointment · drop-off", payments: ["Deposit", "Card", "Invoicing", "Apple/Google Pay"],
+    modules: ["Booking & calendar", "Estimate approval", "Parts + labor line items"],
+    cloverNative: ["Payments", "Invoicing"], cloverGaps: ["Scheduling", "Estimate workflow"],
+    catalog: [
+      { name: "Oil Change", priceCents: 7900, meta: "30 min · $20 deposit", badge: "Popular" },
+      { name: "Brake Service", priceCents: 29000, meta: "by estimate" },
+      { name: "Diagnostic", priceCents: 12000, meta: "1 hr" },
+      { name: "Tire Rotation", priceCents: 4000, meta: "20 min" },
+    ],
+  },
 ];
 
 export const verticalById = (id: string) => VERTICALS.find((v) => v.id === id);
