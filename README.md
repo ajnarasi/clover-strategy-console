@@ -67,6 +67,10 @@ Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to 
 - Clover has the full CNP stack (own gateway: clover.js, /v1/charges, hosted checkout, OAuth2 v2 + PKCE, webhooks, Online Ordering, App Market) but **no agent-facing product feed** — the demand-side gap.
 - Clover ships e-commerce **primitives, not a store** — two API planes (`/v3` data ↔ `/v1` money) that don't reconcile, no themed website builder / native shipping / tax engine — the supply-side gap Foundry fills.
 
+### Ops Lab (reachable from the Lab hub)
+
+`/ab` **A/B Autopilot** (seed → simulate → auto-pick the winning Clover checkout variant) · `/sandbox` **AI Sandbox** (routing optimizer — auth/fee/region/traffic sliders + “AI Suggest Mix” → projected auth/fees/net) · `/recipes` **Community Recipes** (upvote + AI co-create + knowledge threads). The rest (Explainable Declines, Self-Healing Retries, Dispute Autopilot) are concept tiles.
+
 ## Design
 
-Futuristic "command deck", Clover green. Next.js 15 App Router + React 19, TypeScript strict, hand-coded OKLCH tokens, blueprint grid + corner-bracket HUD framing. Fonts: **Sora** (display/body) · **Orbitron** (numerals/wordmark) · **IBM Plex Mono** (labels/terminal). WCAG 2.2 AA (focus-visible, reduced-motion, no-autoplay, aria-live, contrast ≥ 4.5:1).
+**ripper.dev-grade terminal** (v3): matrix green (~#00ff41) on near-pure-black, neon glow, corner-bracket HUD framing. Next.js 15 App Router + React 19, TypeScript strict, hand-coded OKLCH tokens. Fonts: **JetBrains Mono** (display / numerals / mono — the brand voice) · **Inter** (body). The 13 **demo stores** use the same rich card/frame/glow system (hero badge, product image tiles, polished grid). WCAG 2.2 AA (focus-visible, focus-trapped modals, reduced-motion, no-autoplay, aria-live, contrast ≥ 4.5:1 — verified on the matrix-green palette).

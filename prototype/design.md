@@ -1,58 +1,41 @@
-# CloverAgent Console — Design Spec (v2 · "Command Deck")
+# CloverAgent Console — Design Spec (v3 · "ripper-grade terminal")
 
-Google-Stitch-style spec. Direction → type → tokens → components → motion → accessibility → tradeoffs. v2 supersedes the v1 dark-glass spec: more futuristic, sharper, terminal/HUD-flavored — Clover green retained.
+Google-Stitch-style spec. v3 re-skins the console to **ripper.dev's aesthetic** — monospace-everything, matrix-green-on-near-black, neon glow — while keeping the command-deck structure (grid, corner-bracket frames, glass panels, chat-drives-panel).
 
 ## Direction
 
-**Futuristic command deck, Clover green.** A deep, green-tinted near-black canvas overlaid with a faint blueprint grid and an aurora wash; sharp-cornered glass panels with corner-bracket HUD framing; phosphor-green glow on interaction; monospace data labels; Orbitron numerals. The aesthetic deliberately leans "operations console / terminal" — which both reads as futuristic and pays off the new CLI-driven Foundry demo. It is one coherent system across two engines (demand + supply).
+**Developer-tool, not a bank.** ripper.dev reads as a hacker-neon terminal: JetBrains Mono is the brand voice (headings, UI, numbers, code), matrix green `#00ff41` on near-pure-black, disciplined high contrast, lowercase swagger copy, glow on focus/hover. The Clover Payments Lab adopts that voice 1:1; long-form body stays in Inter for readability.
 
-This replaces the v1 Space-Grotesk/Inter look the stakeholder found insufficiently distinctive.
-
-## Type
-
-A three-role system, all Google Fonts, chosen for a futuristic register:
+## Type (the headline change)
 
 | Role | Family | Use |
 |---|---|---|
-| Display + body | **Sora** | headings, hero, paragraphs — geometric, modern, premium |
-| Numerals + wordmark | **Orbitron** | the CLOVERAGENT wordmark, section indices, all big figures (stats, GMV, CNP counters) — the signature futuristic hit |
-| Mono / labels | **IBM Plex Mono** | bracketed eyebrows, pills, buttons, the terminal, transcripts, data readouts |
+| Display + headings | **JetBrains Mono** (700) | hero, H1–H4, the wordmark, eyebrows, buttons — monospace IS the brand voice |
+| Numerals | **JetBrains Mono** | stats, GMV, auth rates, scores |
+| Mono / labels / terminal | **JetBrains Mono** (400–700) | chat, code, data readouts, pills |
+| Body | **Inter** (400–600) | paragraphs, long-form — kept sans for readability |
 
-Eyebrows render as bracketed HUD labels — `[ … ]` — uppercase, wide tracking, green with teal brackets. Buttons are uppercase mono. Fluid `clamp()` scale from `--text-micro` to `--text-hero`.
+Fallback chain: JetBrains Mono → `ui-monospace` → SF Mono → Menlo. Headings loosened to `-0.01em` (mono dislikes tight negative tracking). Fluid `clamp()` scale `--text-micro`→`--text-hero`.
 
 ## Tokens (`app/globals.css`)
 
-- **Canvas:** `--bg: oklch(13% 0.022 158)` (green-tinted near-black); deep `oklch(10% …)`; raised `oklch(17% …)`.
-- **Brand:** `--green: oklch(76% 0.2 150)` (Clover green / phosphor), `--green-bright`. **Agent lane:** `--teal: oklch(80% 0.14 192)`. Semantic: amber (flag), red (risk), violet (external agents).
-- **Glass:** translucent raised + `backdrop-filter: blur(14px)`, 1px `--hairline-strong` border.
-- **Sharp radii** (futuristic): 2 / 4 / 8 / 12px (down from v1's 6–26px).
-- **Glow:** `--glow: 0 0 24px -6px oklch(76% 0.2 150 / 0.55)` on hover/active.
-- Text tiers re-derived ≥ 4.5:1 on their surface.
+- **Canvas (near-pure-black):** `--bg: oklch(10% 0.008 158)` (~#0a0a0a); deep `oklch(7%…)`; raised `oklch(14%…)` (~#0f0f0f). Lower chroma than v2 so the green pops.
+- **Matrix green:** `--green: oklch(86% 0.26 146)` (~#00ff41), `--green-bright: oklch(91% 0.27 145)`, `--green-dim`. The signature accent + glow.
+- **Secondary:** `--teal: oklch(80% 0.14 192)` (~#2dd4bf); **tertiary** `--amber: oklch(80% 0.16 72)` (~#f59e0b); red (decline), violet (external agents).
+- **Glow:** `--glow: 0 0 22px -4px oklch(86% 0.26 146 / 0.5)` — the `.shadow-glow-green` equivalent on hover/focus.
+- **Text** tiers re-derived ≥ 4.5:1 on near-black (`--text-faint`/`--text-mute` lifted).
+- **Sharp radii** 2/4/8/12px; grid + aurora ambient layers re-hued to matrix green.
 
 ## Components
 
-- **grid-bg** — fixed blueprint grid (56px), radial-masked to fade out; pairs with the aurora.
-- **Nav** — sticky command bar: Orbitron wordmark + a `● ONLINE` status chip + a compact mono link row split into two tracks (`▹ SUPPLY` divider before Foundry/Launch); collapses < 1180px to a grouped menu ("AGENTIC DEMAND" / "STOREFRONT SUPPLY").
-- **Card** — sharp glass panel, 1px border, hover lift + green glow. `.frame` adds corner-bracket HUD framing (top-left + bottom-right Ls).
-- **Eyebrow** — bracketed mono HUD label.
-- **Pill / btn** — uppercase mono, tonal; primary = green→teal gradient on dark ink.
-- **Stat / numerals** — Orbitron, tabular.
-- **Simulator** (agent checkout) and **FoundryConsole** (CLI build) — deterministic timer engines; the Foundry terminal is a mac-window-framed phosphor console with an agent-crew status board.
+Unchanged structure, re-skinned: **Nav** (mono wordmark + `● ONLINE`), **Card** (sharp glass, 1px green-tinted hairline, hover lift + green glow), **`.frame`** corner brackets, **Eyebrow** (bracketed mono), **Pill / btn** (uppercase mono; primary = green→teal gradient on dark ink). **CopilotChat / ChatFlow** drive the ripper "chat-drives-a-live-panel" pattern; **Ops Lab** demos (A/B Autopilot, AI Sandbox, Community Recipes) mirror ripper's seed→simulate→auto-pick and routing-optimizer interactions. **Demo stores** (`/store/[vertical]`) now use the same rich card/frame/glow system for a professional storefront.
 
-## Motion
+## Motion & accessibility
 
-Aurora drift (28s, transform/opacity); scroll reveal (IntersectionObserver); hover lift + glow (150–300ms `cubic-bezier(0.16,1,0.3,1)`). Both simulators advance on deterministic `setTimeout` chains — never CSS-animation-dependent for state.
-
-## Accessibility (WCAG 2.2 AA)
-
-- `:focus-visible` green ring globally.
-- `prefers-reduced-motion`: zeroes animation/transition; both simulators still **complete** (state on timers; scrolls `behavior:"auto"`).
-- No autoplay (Run/Play required — 2.2.2). Terminals + transcripts are `aria-live="polite"`. Nav `aria-current`; toggles `aria-pressed`; matrix SVG `role="img"`.
-- Contrast re-verified ≥ 4.5:1 on the new palette.
+Aurora drift, scroll reveal, hover glow (compositor-only). All timed flows advance on JS timers (reduced-motion shortens, never stalls); no autoplay (Run/Generate). `:focus-visible` green ring; `aria-live` on streaming regions; modal focus-trap + Escape; contrast ≥ 4.5:1 verified on the new near-black + matrix-green palette.
 
 ## Tradeoffs
 
-- **Orbitron everywhere on numbers** is a strong stylistic bet — distinctive and futuristic, but reserved to numerals + wordmark so paragraphs stay in highly-readable Sora.
-- **Sharp 2–12px radii + corner brackets** read as "instrument panel," intentionally less soft than a typical SaaS deck.
-- **Dark-only**, hand-coded CSS, no Tailwind — full control, ~102–112 kB First Load JS.
-- **Terminal aesthetic** is load-bearing for the Foundry demo; it also raises the "futuristic" register of the whole console, justifying the cross-cutting restyle.
+- **Monospace everything** is a strong, opinionated bet — faithful to ripper, distinctive, but body stays in Inter so paragraphs remain readable.
+- **Matrix green at high luminance** maximizes contrast on near-black (great for AA) and the neon identity; used on fills + text + glow.
+- Dark-only, hand-coded CSS, ~100–115 kB First Load JS.

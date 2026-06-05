@@ -98,6 +98,15 @@ Built (faithful to ripper's signature patterns): **Lab hub** (`/foundry` — her
 
 **Eval (ECC + WCAG 2.2 AA + SuperClaude):** fixed same round — CRITICAL: the Generative-Checkout *light-theme* preview used dark-mode tokens + accent-as-text on a light surface (≈2:1) → made the preview foreground theme-aware (explicit dark colors + a darkened price on light). HIGH: added an `aria-live` status for generation + a copied-state label; renamed the chat speaker type `shopper→user` (the copilots are merchant-facing); moved the typing indicator out of the live region (`aria-relevant="additions"`, `aria-hidden`). MEDIUM: LabCopilot unmount-timer cleanup; a `busy` guard on quick-replies/send while typing; `--text-mute` micro-labels lifted to `--text-faint`. Build green (33 routes); onboarding trace (6/6), gated stages (5/5) and gen-checkout (preview+embed) re-verified.
 
+## Round 7 — ripper.dev retheme + Ops Lab + pro demo stores
+
+Per the stakeholder, re-skinned the whole console to **ripper.dev's aesthetic** and built out the Ops Lab. Three streams:
+1. **Retheme (v3):** fonts → **JetBrains Mono** (display/numerals/mono — the brand voice) + **Inter** (body); palette → **matrix green (~#00ff41)** on near-pure-black with neon glow. Updated `design.md` + the token block; loosened heading tracking (mono dislikes tight negatives).
+2. **Ops Lab** (faithful to ripper's `/demo/ab` + `/demo/sandbox` + community recipes, Clover-flavored): **A/B Autopilot** (`/ab` — seed → simulate → auto-pick winner +18%), **AI Sandbox** (`/sandbox` — 3 Clover routes, auth/fee/region/traffic sliders, “AI Suggest Mix” → projected auth/fees/net), **Community Recipes** (`/recipes` — upvote + AI co-create + knowledge threads). Wired the Lab-hub Ops tiles to these.
+3. **Demo stores** upgraded to the rich theme — hero brand badge with glow, product image tiles, polished grid, glassy cart bar.
+
+**Eval (ECC + WCAG 2.2 AA + SuperClaude):** the matrix-green theme passed the contrast audit cleanly (high-luminance → 7–15:1 everywhere; **zero CRITICAL/HIGH**). Fixed the minor finds same round: stale CSS header comment; ABTest `aria-live` flooding on the % ticker (moved to phase-level announcements); the Sandbox region selector was a no-op (now applies EU/BR auth-fee deltas) + KPI panel made `aria-live`; a non-color “★ TOP” cue on the top recipe. Build green (36 routes); A/B + Sandbox re-verified; no mobile overflow.
+
 ## Residual flags (left honest)
 1. **910K / $300B** — re-pull from latest Fiserv earnings (currently a secondary aggregator).
 2. **AOV & orderable-base mix** — replace model inputs with Clover internal data.

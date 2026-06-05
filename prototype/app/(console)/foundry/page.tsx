@@ -73,18 +73,24 @@ export default function Foundry() {
       <section className="wrap section" style={{ paddingTop: 0 }}>
         <Eyebrow>Ops Lab — payments that run themselves</Eyebrow>
         <div className="grid grid-3" style={{ marginTop: "1.6rem" }}>
-          {OPS.map((o, i) => (
-            <Reveal key={o.label} delay={(i % 3) * 60}>
-              <Card style={{ height: "100%" }}>
+          {OPS.map((o, i) => {
+            const inner = (
+              <Card hover={!!o.href} style={{ height: "100%", display: "flex", flexDirection: "column" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span style={{ fontSize: "1.2rem", color: toneColor(o.tone) }}>{o.glyph}</span>
-                  {o.stat && <Pill tone={o.tone}>{o.stat}</Pill>}
+                  {o.stat ? <Pill tone={o.tone}>{o.stat}</Pill> : o.href ? <Pill tone="green">live</Pill> : <Pill>concept</Pill>}
                 </div>
                 <h3 style={{ margin: "0.7rem 0 0.4rem", fontSize: "var(--text-base)" }}>{o.label}</h3>
-                <p className="dim" style={{ margin: 0, fontSize: "var(--text-sm)" }}>{o.blurb}</p>
+                <p className="dim" style={{ margin: 0, fontSize: "var(--text-sm)", flex: 1 }}>{o.blurb}</p>
+                {o.href && <span className="mono" style={{ marginTop: "0.8rem", fontSize: "0.66rem", color: "var(--green-bright)" }}>Open →</span>}
               </Card>
-            </Reveal>
-          ))}
+            );
+            return (
+              <Reveal key={o.label} delay={(i % 3) * 60}>
+                {o.href ? <Link href={o.href} style={{ textDecoration: "none", display: "block", height: "100%" }}>{inner}</Link> : inner}
+              </Reveal>
+            );
+          })}
         </div>
       </section>
 

@@ -44,16 +44,15 @@ export const FLOWS: FlowTile[] = [
 
 /* ---------------- Ops Lab ---------------- */
 
-export interface OpsTile { label: string; blurb: string; glyph: string; tone: Tone; stat?: string }
+export interface OpsTile { label: string; blurb: string; glyph: string; tone: Tone; stat?: string; href?: string }
 
 export const OPS: OpsTile[] = [
+  { label: "A/B Autopilot", blurb: "Seeds variants, runs the simulation and auto-picks the winning checkout recipe.", glyph: "⊞", tone: "teal", href: "/ab" },
+  { label: "AI Sandbox", blurb: "Routing optimizer across Clover routes — auth rates, fees, region mix. “Suggest mix” projects net conversion.", glyph: "◑", tone: "teal", href: "/sandbox" },
+  { label: "Community Recipes", blurb: "Browse, upvote and co-create payment flows — “BRL Pix + cards subscription”, “marketplace split payouts”.", glyph: "✦", tone: "violet", href: "/recipes" },
   { label: "Explainable Declines", blurb: "Decline codes translated into merchant + shopper narratives with recommended fixes and one-click retry routing.", glyph: "⚠", tone: "amber", stat: "8.1% recovery uplift" },
   { label: "Self-Healing Retries", blurb: "Dynamic retries, wallet fallbacks and guided shopper messaging recover failed payments automatically.", glyph: "↻", tone: "green" },
   { label: "Dispute Autopilot", blurb: "The copilot gathers evidence, builds the case and submits representments — chargebacks won while you sleep.", glyph: "⚖", tone: "violet" },
-  { label: "A/B Autopilot", blurb: "Seeds variants, runs the simulation and auto-picks the winning checkout recipe.", glyph: "⊞", tone: "teal" },
-  { label: "AI Sandbox", blurb: "Routing optimizer across acquirers — auth rates, fees, region mix. “Suggest mix” projects net conversion.", glyph: "◑", tone: "teal" },
-  { label: "Animated Settlements", blurb: "Funds move through the rails into the bank, frame by frame — Rapid Deposit payouts + alerts.", glyph: "≣", tone: "green" },
-  { label: "Community Recipes", blurb: "Share and remix winning payment flows — “BRL Pix + cards subscription”, “marketplace split payouts”.", glyph: "✦", tone: "violet" },
 ];
 
 /* ---------------- shared: a chat beat that can reveal a side-panel item ---------------- */

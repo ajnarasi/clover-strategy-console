@@ -1,42 +1,42 @@
 /* ============================================================================
-   CloverAgent console — design system v2: "command deck"
-   Direction: futuristic HUD / terminal, Clover green. Deep canvas, blueprint
-   grid + scanlines, corner-bracket framing, sharp edges, phosphor-green glow.
-   Fonts: Sora (display + body), Orbitron (numerals + wordmark), IBM Plex Mono
-   (labels / terminal). WCAG 2.2 AA throughout.
+   CloverAgent console — design system v3: "ripper-grade terminal"
+   Direction: ripper.dev hacker-neon — matrix green (~#00ff41) on near-pure-black,
+   monospace-everything, corner-bracket framing, sharp edges, neon glow.
+   Fonts: JetBrains Mono (display + numerals + mono / the brand voice), Inter (body).
+   WCAG 2.2 AA throughout (matrix green is high-luminance; all combos verified).
    ============================================================================ */
 
 :root {
-  /* ---- surfaces ---- */
-  --bg: oklch(13% 0.022 158);
-  --bg-deep: oklch(10% 0.018 158);
-  --raised: oklch(17% 0.024 160);
-  --glass: oklch(19% 0.026 160 / 0.5);
-  --glass-strong: oklch(22% 0.028 160 / 0.72);
-  --hairline: oklch(80% 0.06 160 / 0.13);
-  --hairline-strong: oklch(84% 0.08 162 / 0.3);
+  /* ---- surfaces (ripper near-pure-black) ---- */
+  --bg: oklch(10% 0.008 158);
+  --bg-deep: oklch(7% 0.006 158);
+  --raised: oklch(14% 0.01 158);
+  --glass: oklch(15% 0.012 158 / 0.55);
+  --glass-strong: oklch(18% 0.014 158 / 0.74);
+  --hairline: oklch(82% 0.12 145 / 0.12);
+  --hairline-strong: oklch(86% 0.16 145 / 0.26);
 
-  /* ---- brand + semantic accents ---- */
-  --green: oklch(76% 0.2 150);            /* Clover green — primary action / phosphor */
-  --green-bright: oklch(84% 0.21 148);
-  --green-dim: oklch(62% 0.15 150);
-  --teal: oklch(80% 0.14 192);            /* agent channel / new CNP lane */
+  /* ---- brand + semantic accents (matrix green) ---- */
+  --green: oklch(86% 0.26 146);           /* matrix green ~#00ff41 — primary / phosphor */
+  --green-bright: oklch(91% 0.27 145);
+  --green-dim: oklch(68% 0.19 147);
+  --teal: oklch(80% 0.14 192);            /* secondary accent ~#2dd4bf */
   --teal-bright: oklch(87% 0.15 192);
-  --amber: oklch(83% 0.16 80);            /* caution / flag */
-  --red: oklch(67% 0.21 25);              /* decline / risk */
+  --amber: oklch(80% 0.16 72);            /* tertiary ~#f59e0b */
+  --red: oklch(66% 0.22 25);              /* decline / risk */
   --violet: oklch(72% 0.16 285);          /* external agent platforms */
 
   /* ---- text ---- */
   --text: oklch(97% 0.005 160);
   --text-dim: oklch(80% 0.02 160);
-  --text-faint: oklch(72% 0.022 160);  /* lifted for AA at small sizes */
-  --text-mute: oklch(64% 0.025 160);   /* lifted for AA at small sizes */
+  --text-faint: oklch(72% 0.022 160);  /* AA at small sizes */
+  --text-mute: oklch(64% 0.025 160);   /* AA at small sizes */
 
-  /* ---- typography ---- */
-  --font-display: var(--font-sora), system-ui, sans-serif;
-  --font-body: var(--font-sora), system-ui, -apple-system, sans-serif;
-  --font-mono: var(--font-plex-mono), ui-monospace, "SF Mono", Menlo, monospace;
-  --font-numeral: var(--font-orbitron), var(--font-sora), system-ui, sans-serif;
+  /* ---- typography — JetBrains Mono is the brand voice (ripper.dev) ---- */
+  --font-display: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-body: var(--font-inter), system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-numeral: var(--font-jetbrains), ui-monospace, monospace;
 
   --text-micro: clamp(0.64rem, 0.6rem + 0.18vw, 0.72rem);
   --text-sm: clamp(0.82rem, 0.79rem + 0.14vw, 0.9rem);
@@ -61,7 +61,7 @@
   --dur-slow: 520ms;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 
-  --glow: 0 0 24px -6px oklch(76% 0.2 150 / 0.55);
+  --glow: 0 0 22px -4px oklch(86% 0.26 146 / 0.5);
 }
 
 * { box-sizing: border-box; }
@@ -83,8 +83,8 @@ body {
 .grid-bg {
   position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background-image:
-    linear-gradient(oklch(80% 0.08 160 / 0.05) 1px, transparent 1px),
-    linear-gradient(90deg, oklch(80% 0.08 160 / 0.05) 1px, transparent 1px);
+    linear-gradient(oklch(86% 0.2 146 / 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, oklch(86% 0.2 146 / 0.05) 1px, transparent 1px);
   background-size: 56px 56px;
   mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 85%);
   -webkit-mask-image: radial-gradient(120% 90% at 50% 0%, #000 35%, transparent 85%);
@@ -93,9 +93,9 @@ body {
   position: fixed; inset: -25% -10% auto -10%; height: 95vh; z-index: 0; pointer-events: none;
   filter: blur(80px) saturate(1.15); opacity: 0.42;
   background:
-    radial-gradient(38% 48% at 16% 16%, oklch(76% 0.2 150 / 0.5), transparent 70%),
-    radial-gradient(36% 44% at 84% 10%, oklch(80% 0.14 192 / 0.4), transparent 70%),
-    radial-gradient(44% 50% at 60% 62%, oklch(72% 0.16 285 / 0.22), transparent 72%);
+    radial-gradient(38% 48% at 16% 16%, oklch(86% 0.26 146 / 0.42), transparent 70%),
+    radial-gradient(36% 44% at 84% 10%, oklch(80% 0.14 192 / 0.36), transparent 70%),
+    radial-gradient(44% 50% at 60% 62%, oklch(72% 0.16 285 / 0.2), transparent 72%);
   animation: aurora-drift 28s ease-in-out infinite alternate;
 }
 @keyframes aurora-drift {
@@ -108,13 +108,13 @@ main, header, footer { position: relative; z-index: 1; }
 a { color: var(--teal-bright); text-decoration: none; }
 a:hover { text-decoration: underline; }
 
-h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.04; letter-spacing: -0.025em; margin: 0; }
+h1, h2, h3, h4 { font-family: var(--font-display); font-weight: 700; line-height: 1.06; letter-spacing: -0.01em; margin: 0; }
 h1 { font-size: var(--text-h1); }
 h2 { font-size: var(--text-h2); }
-h3 { font-size: var(--text-h3); letter-spacing: -0.015em; }
+h3 { font-size: var(--text-h3); }
 p { margin: 0 0 1rem; }
 
-::selection { background: var(--green); color: oklch(13% 0.02 158); }
+::selection { background: var(--green); color: oklch(10% 0.01 158); }
 
 /* ---------- layout helpers ---------- */
 .wrap { max-width: var(--maxw); margin: 0 auto; padding: 0 clamp(1.1rem, 4vw, 2.6rem); }
@@ -153,7 +153,7 @@ p { margin: 0 0 1rem; }
   padding: clamp(1.1rem, 2.4vw, 1.8rem);
   transition: transform var(--dur-normal) var(--ease), box-shadow var(--dur-normal) var(--ease), border-color var(--dur-normal) var(--ease);
 }
-.card.hover:hover { transform: translateY(-4px); border-color: oklch(76% 0.2 150 / 0.5); box-shadow: var(--glow); }
+.card.hover:hover { transform: translateY(-4px); border-color: oklch(86% 0.26 146 / 0.5); box-shadow: var(--glow); }
 .card.pad-lg { padding: clamp(1.6rem, 3vw, 2.6rem); }
 
 /* corner-bracket framing — the HUD motif */
@@ -174,7 +174,7 @@ p { margin: 0 0 1rem; }
   border: 1px solid var(--hairline-strong); color: var(--text-dim);
   background: oklch(20% 0.02 160 / 0.5);
 }
-.pill.green { color: var(--green-bright); border-color: oklch(76% 0.2 150 / 0.45); background: oklch(76% 0.2 150 / 0.1); }
+.pill.green { color: var(--green-bright); border-color: oklch(86% 0.26 146 / 0.45); background: oklch(86% 0.26 146 / 0.1); }
 .pill.teal  { color: var(--teal-bright); border-color: oklch(80% 0.14 192 / 0.45); background: oklch(80% 0.14 192 / 0.1); }
 .pill.amber { color: var(--amber); border-color: oklch(83% 0.16 80 / 0.45); background: oklch(83% 0.16 80 / 0.1); }
 .pill.red   { color: oklch(80% 0.16 25); border-color: oklch(67% 0.21 25 / 0.5); background: oklch(67% 0.21 25 / 0.12); }

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
-import { Sora, Orbitron, IBM_Plex_Mono } from "next/font/google";
+import { JetBrains_Mono, Inter } from "next/font/google";
 import "./globals.css";
 
-const sora = Sora({ subsets: ["latin"], variable: "--font-sora", weight: ["300", "400", "500", "600", "700", "800"] });
-const orbitron = Orbitron({ subsets: ["latin"], variable: "--font-orbitron", weight: ["500", "600", "700", "800", "900"] });
-const plexMono = IBM_Plex_Mono({ subsets: ["latin"], variable: "--font-plex-mono", weight: ["400", "500", "600", "700"] });
+// ripper.dev aesthetic: JetBrains Mono is the brand voice (display, numerals,
+// UI, code); Inter carries long-form body for readability.
+const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500", "600", "700", "800"] });
+const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700"] });
 
 export const metadata: Metadata = {
   title: "CloverAgent — Agentic Commerce for Clover",
@@ -15,7 +16,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="en">
-      <body className={`${sora.variable} ${orbitron.variable} ${plexMono.variable}`}>
+      <body className={`${jetbrains.variable} ${inter.variable}`}>
         <div className="grid-bg" aria-hidden="true" />
         <div className="aurora" aria-hidden="true" />
         {children}
