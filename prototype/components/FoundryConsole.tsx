@@ -7,7 +7,7 @@ import {
 } from "@/lib/foundry";
 
 const toneColor = (t: string) =>
-  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "oklch(83% 0.13 285)" : t === "red" ? "oklch(80% 0.16 25)" : "var(--green-bright)";
+  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "var(--violet-bright)" : t === "red" ? "var(--red)" : "var(--green-bright)";
 
 const lineColor = (kind?: string) =>
   kind === "cmd" ? "var(--green-bright)" : kind === "ok" ? "var(--green-bright)" : kind === "warn" ? "var(--amber)" : "var(--text-dim)";
@@ -75,7 +75,7 @@ export function FoundryConsole() {
                     style={{
                       display: "inline-flex", alignItems: "center", gap: "0.45rem",
                       cursor: running ? "not-allowed" : "pointer",
-                      background: sel ? "oklch(22% 0.05 158 / 0.8)" : "transparent",
+                      background: sel ? "var(--tint-green)" : "transparent",
                       border: `1px solid ${sel ? toneColor(v.tone) : "var(--hairline-strong)"}`,
                       borderRadius: 6, padding: "0.45rem 0.7rem", color: sel ? "var(--text)" : "var(--text-dim)",
                       transition: "border-color 150ms, background 150ms",
@@ -121,7 +121,7 @@ export function FoundryConsole() {
             <span style={{ width: 10, height: 10, borderRadius: "50%", background: "var(--green)" }} />
             <span className="mono faint" style={{ fontSize: "0.62rem", marginLeft: "0.5rem", letterSpacing: "0.08em" }}>foundry — clover integration agent</span>
           </div>
-          <div ref={termRef} aria-live="polite" style={{ padding: "1rem 1.1rem", fontFamily: "var(--font-mono)", fontSize: "0.72rem", lineHeight: 1.75, minHeight: 320, maxHeight: 420, overflowY: "auto", background: "oklch(9% 0.016 158)" }}>
+          <div ref={termRef} aria-live="polite" style={{ padding: "1rem 1.1rem", fontFamily: "var(--font-mono)", fontSize: "0.72rem", lineHeight: 1.75, minHeight: 320, maxHeight: 420, overflowY: "auto", background: "var(--bg-deep)" }}>
             {shown === 0 && <span className="faint">Pick a vertical and press “Run clover init” to stand up a full online store on Clover…</span>}
             {log.slice(0, shown).map((ln, i) => (
               <div key={i} style={{ display: "flex", gap: "0.6rem", marginBottom: "0.15rem" }}>
@@ -145,7 +145,7 @@ export function FoundryConsole() {
               const isDone = doneAgents.has(a.name);
               return (
                 <div key={a.id} style={{ display: "flex", gap: "0.6rem", alignItems: "center", opacity: isActive || isDone ? 1 : 0.42, transition: "opacity 200ms" }}>
-                  <span aria-hidden style={{ width: 14, height: 14, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.55rem", background: isActive ? "linear-gradient(135deg, var(--green), var(--teal))" : isDone ? "var(--green-dim)" : "var(--raised)", color: "oklch(13% 0.02 158)", boxShadow: isActive ? "0 0 10px -1px var(--teal)" : "none" }}>
+                  <span aria-hidden style={{ width: 14, height: 14, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.55rem", background: isActive ? "linear-gradient(135deg, var(--green), var(--teal))" : isDone ? "var(--green-dim)" : "var(--raised)", color: "var(--on-accent)", boxShadow: isActive ? "0 0 10px -1px var(--teal)" : "none" }}>
                     {isDone ? "✓" : ""}
                   </span>
                   <div className="mono" style={{ fontSize: "0.68rem", fontWeight: 600, color: isActive ? toneColor(a.tone) : "var(--text)" }}>{a.name}</div>
@@ -162,7 +162,7 @@ export function FoundryConsole() {
 
       {/* result */}
       {done && (
-        <div className="card pad-lg frame" style={{ marginTop: "1.4rem", background: "linear-gradient(150deg, oklch(20% 0.05 152 / 0.5), oklch(18% 0.03 192 / 0.4))" }}>
+        <div className="card pad-lg frame" style={{ marginTop: "1.4rem", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
             <div>
               <span className="eyebrow">Store ready</span>

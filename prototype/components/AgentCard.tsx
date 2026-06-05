@@ -10,7 +10,7 @@ export function AgentCard({ a }: { a: AgentDef }) {
 
   const toneVar = `var(--${a.tone === "red" ? "red" : a.tone}${a.tone === "red" ? "" : "-bright"})`;
   const accent =
-    a.tone === "red" ? "oklch(78% 0.16 25)" : a.tone === "violet" ? "oklch(82% 0.13 285)" : a.tone === "amber" ? "var(--amber)" : a.tone === "teal" ? "var(--teal-bright)" : "var(--green-bright)";
+    a.tone === "red" ? "var(--red)" : a.tone === "violet" ? "var(--violet-bright)" : a.tone === "amber" ? "var(--amber)" : a.tone === "teal" ? "var(--teal-bright)" : "var(--green-bright)";
 
   async function run() {
     setRunning(true);
@@ -30,7 +30,7 @@ export function AgentCard({ a }: { a: AgentDef }) {
     <div className="card" style={{ height: "100%", display: "flex", flexDirection: "column" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "0.8rem" }}>
         <div>
-          <span className="mono" style={{ fontSize: "0.62rem", letterSpacing: "0.12em", textTransform: "uppercase", color: a.side === "rails" ? "var(--teal)" : "oklch(78% 0.12 285)" }}>
+          <span className="mono" style={{ fontSize: "0.62rem", letterSpacing: "0.12em", textTransform: "uppercase", color: a.side === "rails" ? "var(--teal)" : "var(--violet)" }}>
             {a.side === "rails" ? "Rails-side" : "Merchant suite"}
           </span>
           <h3 style={{ margin: "0.4rem 0 0", fontSize: "var(--text-lg)" }}>{a.name}</h3>

@@ -52,7 +52,7 @@ export default function Roadmap() {
       <section className="wrap section" style={{ paddingTop: 0 }}>
         <div className="grid grid-2" style={{ gap: "1.4rem", alignItems: "start" }}>
           <Reveal>
-            <Card className="pad-lg" style={{ height: "100%", background: "linear-gradient(150deg, oklch(24% 0.06 152 / 0.55), oklch(20% 0.04 195 / 0.4))" }}>
+            <Card className="pad-lg" style={{ height: "100%", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
               <Eyebrow>The ask</Eyebrow>
               <p style={{ fontSize: "var(--text-h3)", fontFamily: "var(--font-display)", lineHeight: 1.3, margin: "1rem 0 0", letterSpacing: "-0.01em" }}>
                 Fund a 90-day Phase-1 pilot to make a cohort of Clover merchants agent-discoverable and prove the no-show is closeable — then gate Phase-2 checkout on real agent-order volume.
@@ -96,7 +96,7 @@ export default function Roadmap() {
       {/* confirm before the room */}
       <section className="wrap section" style={{ paddingTop: 0 }}>
         <Reveal>
-          <Card className="pad-lg" style={{ borderRadius: "var(--radius-xl)", borderColor: "oklch(82% 0.15 80 / 0.3)" }}>
+          <Card className="pad-lg" style={{ borderRadius: "var(--radius-xl)", borderColor: "oklch(52% 0.12 62 / 0.4)" }}>
             <Eyebrow>Confirm before the room</Eyebrow>
             <p className="dim" style={{ margin: "0.8rem 0 1.2rem", fontSize: "var(--text-sm)" }}>Facts below carry MED/FLAG confidence — verify against primary or internal sources before presenting. Full sourcing in RESEARCH-BRIEF.md.</p>
             <div style={{ display: "grid", gap: "0.7rem" }}>

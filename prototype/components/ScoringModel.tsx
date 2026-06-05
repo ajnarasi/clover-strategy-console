@@ -6,7 +6,7 @@ import { CRITERIA, LAYERS, POSTURE_LABEL, bestPosture, type Criterion, type Post
 const POSTURE_TONE: Record<Posture, string> = {
   build: "var(--green-bright)",
   adopt: "var(--teal-bright)",
-  partner: "oklch(82% 0.13 285)",
+  partner: "var(--violet-bright)",
 };
 
 export function ScoringModel() {

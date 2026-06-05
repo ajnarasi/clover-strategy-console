@@ -45,7 +45,7 @@ export function ABTest() {
           {AB_VARIANTS.map((v) => {
             const isWinner = phase === "done" && v.id === AB_WINNER;
             return (
-              <div key={v.id} className={`card ${isWinner ? "frame" : ""}`} style={{ borderColor: isWinner ? "oklch(86% 0.26 146 / 0.6)" : undefined, boxShadow: isWinner ? "var(--glow)" : undefined, transition: "box-shadow 300ms, border-color 300ms" }}>
+              <div key={v.id} className={`card ${isWinner ? "frame" : ""}`} style={{ borderColor: isWinner ? "oklch(50% 0.14 150 / 0.4)" : undefined, boxShadow: isWinner ? "var(--glow)" : undefined, transition: "box-shadow 300ms, border-color 300ms" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <span className="mono" style={{ fontSize: "0.62rem", letterSpacing: "0.12em", color: "var(--teal)" }}>VARIANT {v.id}</span>
                   {isWinner && <span className="pill green">★ WINNER · {AB_LIFT}</span>}

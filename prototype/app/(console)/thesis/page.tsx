@@ -16,7 +16,7 @@ export default function Thesis() {
       {/* the gap */}
       <section className="wrap section" style={{ paddingTop: "1rem" }}>
         <Reveal>
-          <Card className="pad-lg" style={{ borderRadius: "var(--radius-xl)", background: "linear-gradient(150deg, oklch(22% 0.04 152 / 0.5), oklch(20% 0.03 195 / 0.4))" }}>
+          <Card className="pad-lg" style={{ borderRadius: "var(--radius-xl)", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
             <Eyebrow>The crux</Eyebrow>
             <p style={{ fontSize: "var(--text-h3)", fontFamily: "var(--font-display)", lineHeight: 1.3, margin: "1rem 0 0", letterSpacing: "-0.01em" }}>
               {THE_GAP}
@@ -59,7 +59,7 @@ export default function Thesis() {
             </Card>
           </Reveal>
           <Reveal delay={90}>
-            <Card style={{ height: "100%", background: "linear-gradient(150deg, oklch(24% 0.06 152 / 0.6), oklch(22% 0.05 195 / 0.45))" }}>
+            <Card style={{ height: "100%", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
               <Pill tone="green">CloverAgent · agent-ready by default</Pill>
               <ul style={{ margin: "1.1rem 0 0", paddingLeft: "1.1rem", lineHeight: 2, color: "var(--text)" }}>
                 <li>Catalog projected to the agent feed (opt-out)</li>

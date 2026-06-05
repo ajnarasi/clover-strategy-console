@@ -23,7 +23,7 @@ Executive pitch pack + working console for Clover (Fiserv) leadership. Owner: **
 | **KARPATHY-LOOP.md** | The build → eval → iterate log + residual flags. |
 | **PRESENTER-GUIDE.md** | The talk track — present cold in ~14 min, one section per tab. |
 | **prototype/** | The interactive Next.js console (the working demos). |
-| **prototype/design.md** | The console design spec (v2 "command deck"). |
+| **prototype/design.md** | The console design spec (v4 "editorial terminal" — light, JetBrains Mono + Instrument). |
 
 ## Run the console
 
@@ -73,4 +73,4 @@ Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to 
 
 ## Design
 
-**ripper.dev-grade terminal** (v3): matrix green (~#00ff41) on near-pure-black, neon glow, corner-bracket HUD framing. Next.js 15 App Router + React 19, TypeScript strict, hand-coded OKLCH tokens. Fonts: **JetBrains Mono** (display / numerals / mono — the brand voice) · **Inter** (body). The 13 **demo stores** use the same rich card/frame/glow system (hero badge, product image tiles, polished grid). WCAG 2.2 AA (focus-visible, focus-trapped modals, reduced-motion, no-autoplay, aria-live, contrast ≥ 4.5:1 — verified on the matrix-green palette).
+**Editorial terminal** (v4) — modeled on [ajay-narasimma.space](https://www.ajay-narasimma.space): editorial-minimalism on a near-white paper canvas with near-black ink, soft shadows + hairlines, generous whitespace, and **one disciplined accent** (Clover green). The futuristic feel comes from *type*, not neon. Next.js 15 App Router + React 19, TypeScript strict, hand-coded OKLCH tokens. Fonts (the portfolio's own pairing): **JetBrains Mono** (display / numerals / labels — the futuristic voice) · **Instrument Sans** (body) · **Instrument Serif** (editorial display accent). The 13 **demo stores** use the same light card/frame/shadow system (framed brand badge, product image tiles, polished grid). WCAG 2.2 AA — every accent re-derived deep enough to hold ≥4.5:1 on the light canvas (green 5.6:1, teal 6.2, amber 5.7, red 6.7, violet 7.4; white-on-green button 5.8); focus-visible green ring, focus-trapped modals, reduced-motion, no-autoplay, aria-live. See `prototype/design.md`.

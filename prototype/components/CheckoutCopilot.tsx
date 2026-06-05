@@ -17,7 +17,7 @@ export function CheckoutCopilot() {
             const isActive = active === st.id;
             const status = isDone ? "done" : isActive ? "active" : "todo";
             return (
-              <div key={st.id} style={{ border: `1px solid ${isDone ? "oklch(76% 0.2 150 / 0.45)" : "var(--hairline-strong)"}`, borderRadius: 8, padding: "0.8rem 0.9rem", background: isDone ? "oklch(20% 0.04 158 / 0.5)" : "transparent", opacity: isDone || isActive ? 1 : 0.5, transition: "opacity 220ms, border-color 220ms" }}>
+              <div key={st.id} style={{ border: `1px solid ${isDone ? "oklch(50% 0.14 150 / 0.4)" : "var(--hairline-strong)"}`, borderRadius: 8, padding: "0.8rem 0.9rem", background: isDone ? "var(--tint-green)" : "transparent", opacity: isDone || isActive ? 1 : 0.5, transition: "opacity 220ms, border-color 220ms" }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
                   <div style={{ display: "flex", alignItems: "center", gap: "0.6rem" }}>
                     <span className="mono" style={{ fontSize: "0.62rem", color: "var(--text-faint)" }}>{i + 1}</span>

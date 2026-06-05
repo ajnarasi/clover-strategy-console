@@ -21,7 +21,7 @@ export function Recipes() {
           </div>
           <div style={{ display: "grid", gap: "0.7rem", marginTop: "1.2rem" }}>
             {RECIPES.map((r, i) => (
-              <div key={r.name} className={`card ${i === 0 ? "frame" : ""}`} style={{ padding: "0.9rem 1rem", borderColor: i === 0 ? "oklch(86% 0.26 146 / 0.5)" : undefined }}>
+              <div key={r.name} className={`card ${i === 0 ? "frame" : ""}`} style={{ padding: "0.9rem 1rem", borderColor: i === 0 ? "oklch(50% 0.14 150 / 0.4)" : undefined }}>
                 <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", gap: "1rem" }}>
                   <strong style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-sm)" }}>{i === 0 && <span className="mono" style={{ color: "var(--green-bright)", marginRight: "0.4rem" }}>★ TOP</span>}{r.name}</strong>
                   <button onClick={() => upvote(r.name)} className="mono" aria-label={`Upvote ${r.name}`} style={{ cursor: "pointer", border: "1px solid var(--hairline-strong)", background: "transparent", borderRadius: 5, padding: "0.2rem 0.5rem", fontSize: "0.66rem", color: "var(--green-bright)", whiteSpace: "nowrap" }}>▲ {votes[r.name]}</button>
@@ -47,7 +47,7 @@ export function Recipes() {
           </div>
           <button className="btn primary" onClick={() => setDrafted(coCreate(prompt))} style={{ width: "100%" }}>Co-create with copilot</button>
           {drafted ? (
-            <div className="card frame" style={{ marginTop: "1.1rem", padding: "0.9rem 1rem", background: "oklch(16% 0.03 158 / 0.5)" }}>
+            <div className="card frame" style={{ marginTop: "1.1rem", padding: "0.9rem 1rem", background: "var(--tint-green)" }}>
               <div className="mono" style={{ fontSize: "0.56rem", letterSpacing: "0.12em", color: "var(--green-bright)", marginBottom: "0.4rem" }}>● DRAFTED</div>
               <strong style={{ fontFamily: "var(--font-display)", fontSize: "var(--text-sm)" }}>{drafted.name}</strong>
               <p className="faint" style={{ margin: "0.4rem 0 0.6rem", fontSize: "var(--text-sm)" }}>{drafted.blurb}</p>

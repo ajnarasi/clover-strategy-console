@@ -7,7 +7,7 @@ import { LAB, HERO_STATS, FLOWS, OPS } from "@/lib/lab";
 import { FOUNDRY_GROWTH } from "@/lib/foundry";
 
 const toneColor = (t: string) =>
-  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "oklch(83% 0.13 285)" : "var(--green-bright)";
+  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "var(--violet-bright)" : "var(--green-bright)";
 
 export default function Foundry() {
   const flows = FLOWS.filter((f) => f.track === "onboarding");
@@ -111,7 +111,7 @@ export default function Foundry() {
       {/* thesis */}
       <section className="wrap section" style={{ paddingTop: 0 }}>
         <Reveal>
-          <Card className="pad-lg frame" style={{ borderRadius: "var(--radius-xl)", background: "linear-gradient(150deg, oklch(20% 0.05 152 / 0.45), oklch(18% 0.03 192 / 0.4))" }}>
+          <Card className="pad-lg frame" style={{ borderRadius: "var(--radius-xl)", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
             <Eyebrow>Why this is Clover's ripper.dev</Eyebrow>
             <p style={{ fontSize: "var(--text-h3)", fontFamily: "var(--font-display)", lineHeight: 1.32, margin: "1rem 0 0", letterSpacing: "-0.01em" }}>{LAB.thesis}</p>
           </Card>

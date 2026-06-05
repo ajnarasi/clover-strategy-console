@@ -25,7 +25,7 @@ function steps(v: Vertical): SyncStep[] {
 const slug = (v: Vertical) => v.sample.name.toLowerCase().replace(/[^a-z0-9]+/g, "");
 
 const DIR: Record<SyncStep["dir"], { label: string; tone: string }> = {
-  in: { label: "SHOPIFY →", tone: "oklch(70% 0.15 150)" },
+  in: { label: "SHOPIFY →", tone: "var(--green-bright)" },
   out: { label: "→ CLOVER", tone: "var(--teal-bright)" },
   both: { label: "SHOPIFY ⇄ CLOVER", tone: "var(--amber)" },
   sys: { label: "CONNECTOR", tone: "var(--green-bright)" },
@@ -62,7 +62,7 @@ export function ConnectorSync() {
             const sel = v.id === vId;
             return (
               <button key={v.id} onClick={() => setVId(v.id)} disabled={running} aria-pressed={sel}
-                style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: running ? "not-allowed" : "pointer", borderRadius: 6, padding: "0.45rem 0.7rem", border: `1px solid ${sel ? "var(--green)" : "var(--hairline-strong)"}`, background: sel ? "oklch(22% 0.05 158 / 0.8)" : "transparent", color: sel ? "var(--text)" : "var(--text-dim)" }}>
+                style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: running ? "not-allowed" : "pointer", borderRadius: 6, padding: "0.45rem 0.7rem", border: `1px solid ${sel ? "var(--green)" : "var(--hairline-strong)"}`, background: sel ? "var(--tint-green)" : "transparent", color: sel ? "var(--text)" : "var(--text-dim)" }}>
                 <span style={{ color: "var(--green-bright)" }}>{v.glyph}</span>
                 <span className="mono" style={{ fontSize: "0.72rem", fontWeight: 600 }}>{v.label}</span>
               </button>
@@ -82,7 +82,7 @@ export function ConnectorSync() {
 
       {/* sync visualization */}
       <div className="connect-grid" style={{ display: "grid", gridTemplateColumns: "1fr 1.4fr 1fr", gap: "1rem", alignItems: "stretch", marginTop: "1.4rem" }}>
-        <SidePanel title="Shopify" sub="storefront + catalog" tone="oklch(70% 0.15 150)" items={vertical.catalog.map((c) => c.name)} active={shown > 1} />
+        <SidePanel title="Shopify" sub="storefront + catalog" tone="var(--green-bright)" items={vertical.catalog.map((c) => c.name)} active={shown > 1} />
         <div className="card" style={{ padding: "1.1rem", display: "flex", flexDirection: "column" }}>
           <span className="eyebrow">Connector log</span>
           <div aria-live="polite" style={{ marginTop: "0.9rem", fontFamily: "var(--font-mono)", fontSize: "0.7rem", lineHeight: 1.7, display: "grid", gap: "0.25rem", flex: 1 }}>
@@ -100,7 +100,7 @@ export function ConnectorSync() {
 
       {/* result */}
       {done && (
-        <div className="card pad-lg frame" style={{ marginTop: "1.4rem", background: "linear-gradient(150deg, oklch(20% 0.05 152 / 0.5), oklch(18% 0.03 192 / 0.4))" }}>
+        <div className="card pad-lg frame" style={{ marginTop: "1.4rem", background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
           <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
             <div>
               <span className="eyebrow">Connected · Clover checkout live</span>

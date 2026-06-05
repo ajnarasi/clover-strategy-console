@@ -32,7 +32,7 @@ export function CnpModel() {
             style={{
               cursor: "pointer", borderRadius: 8, padding: "0.5rem 1rem", fontSize: "0.72rem", fontWeight: 700, letterSpacing: "0.05em", textTransform: "uppercase",
               border: "1px solid var(--hairline-strong)",
-              color: preset === name ? "oklch(15% 0.02 165)" : "var(--text-dim)",
+              color: preset === name ? "var(--on-accent)" : "var(--text-dim)",
               background: preset === name ? "linear-gradient(120deg,var(--green),var(--teal))" : "transparent",
             }}
           >

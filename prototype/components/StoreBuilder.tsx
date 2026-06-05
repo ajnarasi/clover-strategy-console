@@ -8,7 +8,7 @@ const usd = (c: number) => `$${(c / 100).toFixed(2)}`;
 const ACCENTS = [
   { id: "green", label: "Clover green", color: "var(--green-bright)" },
   { id: "teal", label: "Teal", color: "var(--teal-bright)" },
-  { id: "violet", label: "Violet", color: "oklch(80% 0.13 285)" },
+  { id: "violet", label: "Violet", color: "var(--violet-bright)" },
   { id: "amber", label: "Amber", color: "var(--amber)" },
 ];
 
@@ -65,7 +65,7 @@ export function StoreBuilder() {
                   const sel = v.id === vId;
                   return (
                     <button key={v.id} onClick={() => setVId(v.id)} disabled={phase === "publishing"} aria-pressed={sel}
-                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", cursor: phase === "publishing" ? "not-allowed" : "pointer", opacity: phase === "publishing" ? 0.5 : 1, borderRadius: 5, padding: "0.35rem 0.55rem", border: `1px solid ${sel ? accent.color : "var(--hairline-strong)"}`, background: sel ? "oklch(22% 0.05 158 / 0.7)" : "transparent", color: sel ? "var(--text)" : "var(--text-dim)" }}>
+                      style={{ display: "inline-flex", alignItems: "center", gap: "0.35rem", cursor: phase === "publishing" ? "not-allowed" : "pointer", opacity: phase === "publishing" ? 0.5 : 1, borderRadius: 5, padding: "0.35rem 0.55rem", border: `1px solid ${sel ? accent.color : "var(--hairline-strong)"}`, background: sel ? "var(--tint-green)" : "transparent", color: sel ? "var(--text)" : "var(--text-dim)" }}>
                       <span style={{ color: accent.color }}>{v.glyph}</span>
                       <span className="mono" style={{ fontSize: "0.64rem", fontWeight: 600 }}>{v.label}</span>
                     </button>
@@ -129,7 +129,7 @@ export function StoreBuilder() {
             <div style={{ display: "grid", gap: "0.5rem", marginTop: "1rem" }}>
               {BUILD_STEPS.map((s, i) => (
                 <div key={i} style={{ display: "flex", gap: "0.6rem", alignItems: "center", opacity: step > i ? 1 : step === i ? 0.9 : 0.4, transition: "opacity 200ms" }}>
-                  <span aria-hidden style={{ width: 14, height: 14, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.55rem", background: step > i ? "linear-gradient(135deg,var(--green),var(--teal))" : "var(--raised)", color: "oklch(13% 0.02 158)" }}>{step > i ? "✓" : ""}</span>
+                  <span aria-hidden style={{ width: 14, height: 14, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.55rem", background: step > i ? "linear-gradient(135deg,var(--green),var(--teal))" : "var(--raised)", color: "var(--on-accent)" }}>{step > i ? "✓" : ""}</span>
                   <span className="mono" style={{ fontSize: "0.68rem", color: step > i ? "var(--text)" : "var(--text-dim)" }}>{s}</span>
                 </div>
               ))}
@@ -138,7 +138,7 @@ export function StoreBuilder() {
         )}
 
         {phase === "done" && (
-          <div className="card pad-lg frame" style={{ background: "linear-gradient(150deg, oklch(20% 0.05 152 / 0.5), oklch(18% 0.03 192 / 0.4))" }}>
+          <div className="card pad-lg frame" style={{ background: "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "flex-start", flexWrap: "wrap", gap: "1rem" }}>
               <div>
                 <span className="eyebrow">Published · completely on Clover</span>

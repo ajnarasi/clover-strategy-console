@@ -1,11 +1,13 @@
 import type { Metadata } from "next";
-import { JetBrains_Mono, Inter } from "next/font/google";
+import { JetBrains_Mono, Instrument_Sans, Instrument_Serif } from "next/font/google";
 import "./globals.css";
 
-// ripper.dev aesthetic: JetBrains Mono is the brand voice (display, numerals,
-// UI, code); Inter carries long-form body for readability.
+// Design v4 — ajay-narasimma.space editorial system, futuristic voice.
+// JetBrains Mono = the futuristic display/numeral/label voice (ripper-grade);
+// Instrument Sans = body; Instrument Serif = the large editorial display accent.
 const jetbrains = JetBrains_Mono({ subsets: ["latin"], variable: "--font-jetbrains", weight: ["400", "500", "600", "700", "800"] });
-const inter = Inter({ subsets: ["latin"], variable: "--font-inter", weight: ["400", "500", "600", "700"] });
+const instrumentSans = Instrument_Sans({ subsets: ["latin"], variable: "--font-instrument-sans", weight: ["400", "500", "600", "700"] });
+const instrumentSerif = Instrument_Serif({ subsets: ["latin"], variable: "--font-instrument-serif", weight: ["400"], style: ["normal", "italic"] });
 
 export const metadata: Metadata = {
   title: "CloverAgent — Agentic Commerce for Clover",
@@ -15,8 +17,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en">
-      <body className={`${jetbrains.variable} ${inter.variable}`}>
+    <html lang="en" className={`${jetbrains.variable} ${instrumentSans.variable} ${instrumentSerif.variable}`}>
+      <body>
         <div className="grid-bg" aria-hidden="true" />
         <div className="aurora" aria-hidden="true" />
         {children}

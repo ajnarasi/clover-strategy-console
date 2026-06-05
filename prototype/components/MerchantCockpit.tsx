@@ -47,9 +47,9 @@ export function MerchantCockpit() {
 
         <div style={{ marginTop: "1.4rem", display: "grid", gap: "0.6rem" }}>
           {orders.map((o, i) => (
-            <div key={o.id + i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem 0.9rem", borderRadius: 10, border: "1px solid var(--hairline)", background: i === 0 && extra > 0 ? "oklch(24% 0.06 152 / 0.4)" : "transparent", transition: "background 300ms" }}>
+            <div key={o.id + i} style={{ display: "flex", justifyContent: "space-between", alignItems: "center", padding: "0.75rem 0.9rem", borderRadius: 10, border: "1px solid var(--hairline)", background: i === 0 && extra > 0 ? "var(--tint-green)" : "transparent", transition: "background 300ms" }}>
               <div>
-                <div className="mono" style={{ fontSize: "0.72rem", color: "var(--text)" }}>{o.id} · <span style={{ color: "oklch(82% 0.13 285)" }}>{o.agent}</span></div>
+                <div className="mono" style={{ fontSize: "0.72rem", color: "var(--text)" }}>{o.id} · <span style={{ color: "var(--violet)" }}>{o.agent}</span></div>
                 <div className="faint" style={{ fontSize: "var(--text-sm)" }}>{o.item}</div>
               </div>
               <div style={{ textAlign: "right" }}>
@@ -68,7 +68,7 @@ export function MerchantCockpit() {
       {/* right: agent activity */}
       <div style={{ display: "grid", gap: "1rem" }}>
         <ActivityCard
-          tone="oklch(82% 0.13 285)"
+          tone="var(--violet-bright)"
           agent="Concierge"
           badge="REAL"
           did="Answered ChatGPT: guacamole is out — offered queso per policy."

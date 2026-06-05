@@ -107,6 +107,15 @@ Per the stakeholder, re-skinned the whole console to **ripper.dev's aesthetic** 
 
 **Eval (ECC + WCAG 2.2 AA + SuperClaude):** the matrix-green theme passed the contrast audit cleanly (high-luminance → 7–15:1 everywhere; **zero CRITICAL/HIGH**). Fixed the minor finds same round: stale CSS header comment; ABTest `aria-live` flooding on the % ticker (moved to phase-level announcements); the Sandbox region selector was a no-op (now applies EU/BR auth-fee deltas) + KPI panel made `aria-live`; a non-color “★ TOP” cue on the top recipe. Build green (36 routes); A/B + Sandbox re-verified; no mobile overflow.
 
+## Round 8 — light "editorial terminal" retheme (ajay-narasimma.space)
+
+Per the stakeholder, re-skinned from v3's dark hacker-neon to the **portfolio's light editorial system**: retain ajay-narasimma.space's color theme + soft-shadow/hairline shading, keep a **futuristic font voice**. Studied the live portfolio (it's set in **Instrument Sans · Instrument Serif · JetBrains Mono**, light editorial-minimalism). Result:
+1. **Fonts:** JetBrains Mono (the futuristic display/numeral/label voice — shared by ripper.dev *and* the portfolio) + Instrument Sans (body) + Instrument Serif (editorial display accent). Mounted on `<html>` so the `:root` token indirection resolves.
+2. **Palette inversion:** near-white paper canvas, near-black ink, soft editorial shadows (replaced neon glow), one disciplined Clover-green accent. **Every accent re-derived deep** because matrix green on white fails (~1.3:1) — the whole ramp now holds AA on paper.
+3. **Literal sweep:** 71 hardcoded dark-canvas color literals across 26 files remapped to the new light tokens by 4 parallel agents (text-on-accent → `--on-accent`, dark surfaces → light tints/`--bg-deep`, pale accent text → deep accent), each tsc-clean and grep-verified.
+
+**Eval (a11y-architect, WCAG 2.2 AA + design):** the token system came back **clean** — computed ratios: ink 16/8.4/6.0:1, green 5.6, teal 6.2, amber 5.7, red 6.7, violet 7.4, white-on-green-button 5.8, focus ring ≥5:1. Three finds fixed same round: **CRITICAL** — the Gen-Checkout *dark/neon preview* branch had dead ternaries rendering dark `--text` ink on its dark surface (1.28:1, and it's the default view) → made the foreground genuinely theme-aware (light ink on the dark preview); **HIGH** — `--text-mute` (4.27:1) and `--green-bright` (4.35:1) leaked into small mono labels → darkened both to clear AA. Also fixed a latent **font bug** (font vars were on `<body>`, so `:root` tokens resolved to Times — would have shipped to prod too). Build green (36 routes); home/store/sandbox/agents/gen-checkout re-verified; no mobile overflow.
+
 ## Residual flags (left honest)
 1. **910K / $300B** — re-pull from latest Fiserv earnings (currently a secondary aggregator).
 2. **AOV & orderable-base mix** — replace model inputs with Clover internal data.

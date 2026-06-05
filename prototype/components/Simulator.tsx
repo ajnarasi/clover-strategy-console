@@ -108,7 +108,7 @@ export function Simulator() {
               const meta = ACTOR_META[s.actor];
               return (
                 <li key={i} style={{ opacity: state === "todo" ? 0.4 : 1, transition: "opacity 240ms", display: "flex", gap: "0.6rem", alignItems: "flex-start" }}>
-                  <span aria-hidden style={{ marginTop: 3, width: 16, height: 16, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.6rem", fontWeight: 700, fontFamily: "var(--font-mono)", background: state === "on" ? "linear-gradient(135deg,var(--green),var(--teal))" : state === "done" ? "var(--green-dim)" : "var(--raised)", color: state === "todo" ? "var(--text-mute)" : "oklch(15% 0.02 165)", boxShadow: state === "on" ? "0 0 12px -1px var(--teal)" : "none", transition: "all 240ms" }}>
+                  <span aria-hidden style={{ marginTop: 3, width: 16, height: 16, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.6rem", fontWeight: 700, fontFamily: "var(--font-mono)", background: state === "on" ? "linear-gradient(135deg,var(--green),var(--teal))" : state === "done" ? "var(--green-dim)" : "var(--raised)", color: state === "todo" ? "var(--text-mute)" : "var(--on-accent)", boxShadow: state === "on" ? "0 0 12px -1px var(--teal)" : "none", transition: "all 240ms" }}>
                     {state === "done" ? "✓" : i + 1}
                   </span>
                   <div>
@@ -146,7 +146,7 @@ export function Simulator() {
             </div>
           </div>
 
-          <div className="card" style={{ padding: "1.1rem", background: dash === "complete" ? "linear-gradient(150deg, oklch(24% 0.06 152 / 0.55), oklch(20% 0.03 165 / 0.4))" : undefined }}>
+          <div className="card" style={{ padding: "1.1rem", background: dash === "complete" ? "linear-gradient(150deg, var(--tint-green), var(--tint-teal))" : undefined }}>
             <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center" }}>
               <span className="eyebrow">Merchant dashboard</span>
               {dash !== "idle" && <span className="pill green">Agent channel</span>}

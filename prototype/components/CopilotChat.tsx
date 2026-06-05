@@ -51,7 +51,7 @@ export function CopilotChat({
     <div className="card" style={{ padding: 0, overflow: "hidden", display: "flex", flexDirection: "column" }}>
       {/* header */}
       <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", padding: "0.7rem 1rem", borderBottom: "1px solid var(--hairline)", background: "var(--bg-deep)" }}>
-        <span aria-hidden style={{ width: 22, height: 22, borderRadius: 6, background: "linear-gradient(135deg,var(--green),var(--teal))", display: "grid", placeItems: "center", fontSize: "0.7rem", color: "oklch(13% 0.02 158)", fontWeight: 800 }}>✦</span>
+        <span aria-hidden style={{ width: 22, height: 22, borderRadius: 6, background: "linear-gradient(135deg,var(--green),var(--teal))", display: "grid", placeItems: "center", fontSize: "0.7rem", color: "var(--on-accent)", fontWeight: 800 }}>✦</span>
         <div style={{ lineHeight: 1.2 }}>
           <div className="mono" style={{ fontSize: "0.72rem", fontWeight: 700, color: "var(--text)" }}>{title}</div>
           {subtitle && <div className="mono faint" style={{ fontSize: "0.58rem" }}>{subtitle}</div>}
@@ -60,12 +60,12 @@ export function CopilotChat({
       </div>
 
       {/* message log */}
-      <div ref={logRef} aria-live="polite" aria-relevant="additions" aria-label="Conversation" style={{ flex: 1, minHeight: height, maxHeight: height, overflowY: "auto", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.7rem", background: "oklch(10% 0.016 158)" }}>
+      <div ref={logRef} aria-live="polite" aria-relevant="additions" aria-label="Conversation" style={{ flex: 1, minHeight: height, maxHeight: height, overflowY: "auto", padding: "1rem", display: "flex", flexDirection: "column", gap: "0.7rem", background: "var(--bg-deep)" }}>
         {messages.map((m) => (
           <div key={m.id} style={{ display: "flex", justifyContent: m.from === "user" ? "flex-end" : "flex-start" }}>
             <div style={{
               maxWidth: "82%",
-              background: m.from === "user" ? "linear-gradient(120deg, oklch(34% 0.08 158), oklch(30% 0.06 192))" : "var(--raised)",
+              background: m.from === "user" ? "linear-gradient(120deg, var(--tint-green), var(--tint-teal))" : "var(--raised)",
               border: "1px solid var(--hairline-strong)",
               borderRadius: m.from === "user" ? "12px 12px 3px 12px" : "12px 12px 12px 3px",
               padding: "0.7rem 0.85rem",
@@ -94,7 +94,7 @@ export function CopilotChat({
         {quickReplies && quickReplies.length > 0 && (
           <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap" }}>
             {quickReplies.map((q) => (
-              <button key={q} onClick={() => onSend?.(q)} disabled={busy} className="mono" style={{ cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.5 : 1, borderRadius: 999, padding: "0.35rem 0.75rem", fontSize: "0.7rem", border: "1px solid var(--teal)", background: "oklch(80% 0.14 192 / 0.1)", color: "var(--teal-bright)" }}>{q}</button>
+              <button key={q} onClick={() => onSend?.(q)} disabled={busy} className="mono" style={{ cursor: busy ? "not-allowed" : "pointer", opacity: busy ? 0.5 : 1, borderRadius: 999, padding: "0.35rem 0.75rem", fontSize: "0.7rem", border: "1px solid var(--teal)", background: "var(--tint-teal)", color: "var(--teal-bright)" }}>{q}</button>
             ))}
           </div>
         )}

@@ -79,7 +79,7 @@ export function SequenceFlow({ steps }: { steps: FlowStep[] }) {
                   display: "grid", placeItems: "center",
                   fontFamily: "var(--font-mono)", fontSize: "0.7rem", fontWeight: 700,
                   background: current ? "linear-gradient(135deg, var(--green), var(--teal))" : "var(--raised)",
-                  color: current ? "oklch(15% 0.02 165)" : "var(--text-dim)",
+                  color: current ? "var(--on-accent)" : "var(--text-dim)",
                   border: "1px solid var(--hairline-strong)",
                   boxShadow: current ? "0 0 16px -2px var(--teal)" : "none",
                   transition: "all 280ms var(--ease)",

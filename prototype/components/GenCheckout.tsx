@@ -68,12 +68,13 @@ export function GenCheckout() {
 function CheckoutPreview({ cfg }: { cfg: GenConfig }) {
   const sym = CUR[cfg.currency] ?? "$";
   const amount = cfg.recurring ? `${sym}29.00 / mo` : `${sym}42.00`;
-  // theme-aware foreground colors — light/holiday render on a light surface,
-  // so dark-mode tokens / the accent (tuned for dark) must NOT be used as text.
+  // theme-aware foreground — light/holiday render on a white surface (near-black ink);
+  // neon/dark themes render on a near-black surface and need light ink so text stays legible.
   const isLight = cfg.theme === "light" || cfg.theme === "holiday";
-  const label = isLight ? "oklch(42% 0.02 160)" : "var(--text-faint)";
-  const priceColor = isLight ? "oklch(30% 0.07 150)" : cfg.accent;
-  const base = isLight ? "oklch(22% 0.02 160)" : "var(--text)";
+  const label = isLight ? "var(--text-faint)" : "oklch(74% 0.02 160)";
+  const priceColor = isLight ? "var(--green)" : cfg.accent;
+  const base = isLight ? "var(--text)" : "oklch(96% 0.01 160)";
+  const fieldBorder = isLight ? "var(--hairline-strong)" : "oklch(100% 0 0 / 0.2)";
 
   const fields = (
     <div style={{ display: "grid", gap: "0.5rem" }}>
@@ -91,7 +92,7 @@ function CheckoutPreview({ cfg }: { cfg: GenConfig }) {
       {cfg.recurring && <div className="mono" style={{ fontSize: "0.6rem", marginTop: "0.2rem", color: label }}>{cfg.recurring} · card on file</div>}
       <div style={{ display: "flex", gap: "0.35rem", flexWrap: "wrap", marginTop: "0.8rem" }}>
         {cfg.methods.map((m) => (
-          <span key={m} className="mono" style={{ fontSize: "0.6rem", padding: "0.2rem 0.5rem", borderRadius: 4, border: `1px solid ${isLight ? "oklch(60% 0.02 160)" : "var(--hairline-strong)"}`, color: base }}>{m}</span>
+          <span key={m} className="mono" style={{ fontSize: "0.6rem", padding: "0.2rem 0.5rem", borderRadius: 4, border: `1px solid ${fieldBorder}`, color: base }}>{m}</span>
         ))}
       </div>
     </div>
@@ -99,11 +100,11 @@ function CheckoutPreview({ cfg }: { cfg: GenConfig }) {
   const cta = <button style={{ width: "100%", marginTop: "1rem", padding: "0.8rem", borderRadius: cfg.theme === "neon" ? "40% 60% 55% 45%" : 8, border: "none", cursor: "pointer", background: cfg.accent, color: "oklch(15% 0.02 158)", fontWeight: 800, fontFamily: "var(--font-display)", fontSize: "1rem", boxShadow: `0 0 24px -8px ${cfg.accent}` }}>{cfg.cta}</button>;
 
   return (
-    <div style={{ padding: "1.3rem", background: isLight ? "oklch(95% 0.01 160)" : "oklch(11% 0.018 158)", color: base }}>
+    <div style={{ padding: "1.3rem", background: isLight ? "var(--raised)" : "oklch(11% 0.018 158)", color: base }}>
       {cfg.layout === "wizard" && (
         <div style={{ display: "flex", gap: "0.4rem", marginBottom: "1rem" }}>
           {["Details", "Payment"].map((t, i) => (
-            <span key={t} className="mono" style={{ fontSize: "0.62rem", padding: "0.3rem 0.7rem", borderRadius: 5, border: `1px solid ${i === 1 ? priceColor : isLight ? "oklch(60% 0.02 160)" : "var(--hairline-strong)"}`, color: i === 1 ? priceColor : base }}>{i + 1}. {t}</span>
+            <span key={t} className="mono" style={{ fontSize: "0.62rem", padding: "0.3rem 0.7rem", borderRadius: 5, border: `1px solid ${i === 1 ? priceColor : fieldBorder}`, color: i === 1 ? priceColor : base }}>{i + 1}. {t}</span>
           ))}
         </div>
       )}

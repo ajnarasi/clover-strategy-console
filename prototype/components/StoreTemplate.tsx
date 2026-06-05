@@ -8,7 +8,7 @@ import { Checkout, type CartLine, type Platform } from "@/components/Checkout";
 const usd = (c: number) => `$${(c / 100).toFixed(2)}`;
 
 const toneVar = (t: string) =>
-  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "oklch(83% 0.13 285)" : t === "red" ? "oklch(80% 0.16 25)" : "var(--green-bright)";
+  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "var(--violet-bright)" : t === "red" ? "var(--red)" : "var(--green-bright)";
 
 export function StoreTemplate({ vertical, platform = "clover" }: { vertical: Vertical; platform?: Platform }) {
   const [cart, setCart] = useState<CartLine[]>([]);
@@ -33,7 +33,7 @@ export function StoreTemplate({ vertical, platform = "clover" }: { vertical: Ver
   return (
     <div style={{ minHeight: "100vh" }}>
       {/* demo ribbon */}
-      <div style={{ background: isShopify ? "linear-gradient(90deg, oklch(40% 0.16 150 / 0.2), oklch(15% 0.02 192 / 0.5))" : "linear-gradient(90deg, oklch(16% 0.06 158 / 0.85), oklch(14% 0.02 192 / 0.6))", borderBottom: "1px solid var(--hairline-strong)" }}>
+      <div style={{ background: isShopify ? "linear-gradient(90deg, var(--tint-green), var(--tint-teal))" : "linear-gradient(90deg, var(--tint-green), var(--tint-teal))", borderBottom: "1px solid var(--hairline-strong)" }}>
         <div className="wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", minHeight: 38, gap: "1rem", flexWrap: "wrap" }}>
           <span className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.08em", color: "var(--text-dim)" }}>
             <span style={{ color: "var(--green-bright)" }}>●</span> {isShopify
@@ -69,7 +69,7 @@ export function StoreTemplate({ vertical, platform = "clover" }: { vertical: Ver
         <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "0.7rem", marginBottom: "1.6rem", flexWrap: "wrap" }}>
           <span className="eyebrow">{vertical.catalogLabel}</span>
           {vertical.archetype === "subscription" && (
-            <button onClick={() => setRecurring((v) => !v)} aria-pressed={recurring} className="mono" style={{ cursor: "pointer", borderRadius: 6, padding: "0.4rem 0.8rem", fontSize: "0.66rem", border: `1px solid ${recurring ? accent : "var(--hairline-strong)"}`, background: recurring ? "oklch(80% 0.14 192 / 0.12)" : "transparent", color: recurring ? accent : "var(--text-dim)" }}>
+            <button onClick={() => setRecurring((v) => !v)} aria-pressed={recurring} className="mono" style={{ cursor: "pointer", borderRadius: 6, padding: "0.4rem 0.8rem", fontSize: "0.66rem", border: `1px solid ${recurring ? accent : "var(--hairline-strong)"}`, background: recurring ? "var(--tint-teal)" : "transparent", color: recurring ? accent : "var(--text-dim)" }}>
               {recurring ? "◉ Subscribe & save (15%)" : "○ One-time"}
             </button>
           )}
@@ -113,7 +113,7 @@ export function StoreTemplate({ vertical, platform = "clover" }: { vertical: Ver
 
       {/* sticky cart bar */}
       {count > 0 && (
-        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 60, background: "oklch(9% 0.01 158 / 0.92)", backdropFilter: "blur(16px)", borderTop: "1px solid var(--hairline-strong)", boxShadow: "0 -8px 30px -20px var(--green)" }}>
+        <div style={{ position: "fixed", bottom: 0, left: 0, right: 0, zIndex: 60, background: "var(--glass-strong)", backdropFilter: "blur(16px)", borderTop: "1px solid var(--hairline-strong)", boxShadow: "0 -8px 30px -20px var(--green)" }}>
           <div className="wrap" style={{ display: "flex", justifyContent: "space-between", alignItems: "center", height: 64, gap: "1rem" }}>
             <span className="mono dim" style={{ fontSize: "var(--text-sm)" }}>{count} item{count > 1 ? "s" : ""} · <span className="numeral" style={{ color: accent }}>{usd(subtotal)}</span></span>
             <button className="btn primary" onClick={() => setCheckoutOpen(true)}>Checkout →</button>

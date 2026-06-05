@@ -97,7 +97,7 @@ export function Checkout({ open, onClose, vertical, cart, platform = "clover" }:
 
         {phase === "done" ? (
           <div role="status" aria-live="polite" style={{ padding: "1.8rem 1.4rem", textAlign: "center" }}>
-            <div style={{ width: 56, height: 56, borderRadius: "50%", margin: "0 auto 1rem", display: "grid", placeItems: "center", background: "linear-gradient(135deg, var(--green), var(--teal))", color: "oklch(13% 0.02 158)", fontSize: "1.6rem", fontWeight: 800 }}>✓</div>
+            <div style={{ width: 56, height: 56, borderRadius: "50%", margin: "0 auto 1rem", display: "grid", placeItems: "center", background: "linear-gradient(135deg, var(--green), var(--teal))", color: "var(--on-accent)", fontSize: "1.6rem", fontWeight: 800 }}>✓</div>
             <h3 style={{ margin: "0 0 0.4rem" }}>Payment approved</h3>
             <p className="dim" style={{ margin: "0 0 1.2rem", fontSize: "var(--text-sm)" }}>
               {isBooking ? "Deposit charged" : isDonation ? "Donation received" : "Charged"} {usd(dueNow)} · card-not-present · {platform === "shopify" ? "Shopify catalog" : "Clover store"}
@@ -136,7 +136,7 @@ export function Checkout({ open, onClose, vertical, cart, platform = "clover" }:
                 <div style={{ display: "flex", gap: "0.4rem", alignItems: "center", margin: "0.6rem 0", flexWrap: "wrap" }}>
                   <span className="mono faint" style={{ fontSize: "0.62rem", letterSpacing: "0.1em" }}>TIP</span>
                   {[15, 18, 20, 0].map((p) => (
-                    <button key={p} onClick={() => setTipPct(p)} aria-pressed={tipPct === p} className="mono" style={{ cursor: "pointer", borderRadius: 4, padding: "0.25rem 0.55rem", fontSize: "0.66rem", border: `1px solid ${tipPct === p ? "var(--green)" : "var(--hairline-strong)"}`, background: tipPct === p ? "oklch(76% 0.2 150 / 0.15)" : "transparent", color: tipPct === p ? "var(--green-bright)" : "var(--text-dim)" }}>{p === 0 ? "None" : `${p}%`}</button>
+                    <button key={p} onClick={() => setTipPct(p)} aria-pressed={tipPct === p} className="mono" style={{ cursor: "pointer", borderRadius: 4, padding: "0.25rem 0.55rem", fontSize: "0.66rem", border: `1px solid ${tipPct === p ? "var(--green)" : "var(--hairline-strong)"}`, background: tipPct === p ? "var(--tint-green)" : "transparent", color: tipPct === p ? "var(--green-bright)" : "var(--text-dim)" }}>{p === 0 ? "None" : `${p}%`}</button>
                   ))}
                 </div>
               )}
@@ -150,7 +150,7 @@ export function Checkout({ open, onClose, vertical, cart, platform = "clover" }:
             <div className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.12em", color: "var(--teal-bright)", marginBottom: "0.5rem" }}>PAYMENT METHOD · CLOVER GATEWAY</div>
             <div style={{ display: "flex", gap: "0.4rem", flexWrap: "wrap", marginBottom: "1rem" }}>
               {methods.map((m) => (
-                <button key={m} onClick={() => setMethod(m)} aria-pressed={method === m} className="mono" style={{ cursor: "pointer", borderRadius: 5, padding: "0.5rem 0.8rem", fontSize: "0.72rem", fontWeight: 600, border: `1px solid ${method === m ? "var(--teal)" : "var(--hairline-strong)"}`, background: method === m ? "oklch(80% 0.14 192 / 0.12)" : "transparent", color: method === m ? "var(--teal-bright)" : "var(--text-dim)" }}>
+                <button key={m} onClick={() => setMethod(m)} aria-pressed={method === m} className="mono" style={{ cursor: "pointer", borderRadius: 5, padding: "0.5rem 0.8rem", fontSize: "0.72rem", fontWeight: 600, border: `1px solid ${method === m ? "var(--teal)" : "var(--hairline-strong)"}`, background: method === m ? "var(--tint-teal)" : "transparent", color: method === m ? "var(--teal-bright)" : "var(--text-dim)" }}>
                   {METHOD_LABEL[m]}
                 </button>
               ))}
@@ -194,7 +194,7 @@ export function Checkout({ open, onClose, vertical, cart, platform = "clover" }:
 function ProcStep({ n, label, detail, done, active, tone }: { n: string; label: string; detail: string; done: boolean; active: boolean; tone: string }) {
   return (
     <div style={{ display: "flex", gap: "0.8rem", alignItems: "center", opacity: done || active ? 1 : 0.4, transition: "opacity 200ms" }}>
-      <span aria-hidden style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.7rem", fontWeight: 700, background: done ? "linear-gradient(135deg,var(--green),var(--teal))" : "var(--raised)", color: done ? "oklch(13% 0.02 158)" : "var(--text-dim)", border: "1px solid var(--hairline-strong)", boxShadow: active ? "0 0 12px -1px var(--teal)" : "none" }}>{done ? "✓" : n}</span>
+      <span aria-hidden style={{ width: 26, height: 26, borderRadius: "50%", flexShrink: 0, display: "grid", placeItems: "center", fontSize: "0.7rem", fontWeight: 700, background: done ? "linear-gradient(135deg,var(--green),var(--teal))" : "var(--raised)", color: done ? "var(--on-accent)" : "var(--text-dim)", border: "1px solid var(--hairline-strong)", boxShadow: active ? "0 0 12px -1px var(--teal)" : "none" }}>{done ? "✓" : n}</span>
       <div>
         <div className="mono" style={{ fontSize: "0.78rem", fontWeight: 700, color: tone }}>{label}</div>
         <div className="faint mono" style={{ fontSize: "0.64rem" }}>{active ? detail + " …" : done ? "done" : detail}</div>

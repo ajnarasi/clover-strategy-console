@@ -60,7 +60,7 @@ export function Stat({
   sub?: React.ReactNode;
 }) {
   const color =
-    tone === "teal" ? "var(--teal-bright)" : tone === "amber" ? "var(--amber)" : tone === "red" ? "oklch(78% 0.16 25)" : tone === "violet" ? "oklch(82% 0.13 285)" : "var(--green-bright)";
+    tone === "teal" ? "var(--teal-bright)" : tone === "amber" ? "var(--amber)" : tone === "red" ? "var(--red)" : tone === "violet" ? "var(--violet)" : "var(--green-bright)";
   return (
     <div>
       <div className="tnum" style={{ fontFamily: "var(--font-numeral)", fontSize: "var(--text-h2)", fontWeight: 700, color, letterSpacing: "-0.01em", lineHeight: 1 }}>

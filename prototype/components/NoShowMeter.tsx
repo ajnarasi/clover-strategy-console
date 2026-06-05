@@ -36,7 +36,7 @@ export function NoShowMeter() {
     <div className="card pad-lg" style={{ display: "grid", gap: "1.4rem" }}>
       <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", flexWrap: "wrap", gap: "1rem" }}>
         <span className="eyebrow">Agent sessions that dead-end at Clover</span>
-        <div role="group" aria-label="Time horizon" style={{ display: "inline-flex", gap: 4, padding: 4, borderRadius: 10, border: "1px solid var(--hairline-strong)", background: "oklch(18% 0.02 165 / 0.6)" }}>
+        <div role="group" aria-label="Time horizon" style={{ display: "inline-flex", gap: 4, padding: 4, borderRadius: 10, border: "1px solid var(--hairline-strong)", background: "var(--bg-deep)" }}>
           {(["today", "2027"] as const).map((y) => (
             <button
               key={y}
@@ -46,7 +46,7 @@ export function NoShowMeter() {
               style={{
                 cursor: "pointer", border: "none", borderRadius: 7,
                 padding: "0.4rem 0.9rem", fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.05em",
-                color: year === y ? "oklch(15% 0.02 165)" : "var(--text-dim)",
+                color: year === y ? "var(--on-accent)" : "var(--text-dim)",
                 background: year === y ? "linear-gradient(120deg, var(--green), var(--teal))" : "transparent",
                 transition: "background 150ms, color 150ms",
               }}

@@ -5,10 +5,10 @@ import { SequenceFlow, FlowStep } from "@/components/SequenceFlow";
 import { RACI } from "@/lib/copy";
 
 const FLOW: FlowStep[] = [
-  { actor: "Agent", actorTone: "oklch(82% 0.13 285)", title: "Discover via the Clover Agent Feed", detail: "An external agent (ChatGPT/Gemini/Copilot) reads the merchant's catalog, hours and live availability — projected from Clover inventory to the open feed schema." },
-  { actor: "Agent", actorTone: "oklch(82% 0.13 285)", title: "Sign AP2 mandates", detail: "Intent + Cart mandates as W3C Verifiable Credentials: scoped, capped, on-behalf-of a real human, independently verifiable." },
+  { actor: "Agent", actorTone: "var(--violet)", title: "Discover via the Clover Agent Feed", detail: "An external agent (ChatGPT/Gemini/Copilot) reads the merchant's catalog, hours and live availability — projected from Clover inventory to the open feed schema." },
+  { actor: "Agent", actorTone: "var(--violet)", title: "Sign AP2 mandates", detail: "Intent + Cart mandates as W3C Verifiable Credentials: scoped, capped, on-behalf-of a real human, independently verifiable." },
   { actor: "Clover", actorTone: "var(--green-bright)", title: "Agent-checkout endpoint", detail: "POST /agent-checkout ingests the cart + mandate chain on Clover's existing acceptance stack — a new front door, not a new rail." },
-  { actor: "Trust / Risk", actorTone: "oklch(78% 0.16 25)", title: "Verify the agent", detail: "Agent-vs-bot signature check (Visa Trusted Agent Protocol), mandate-scope check, velocity → pass / step-up / block." },
+  { actor: "Trust / Risk", actorTone: "var(--red)", title: "Verify the agent", detail: "Agent-vs-bot signature check (Visa Trusted Agent Protocol), mandate-scope check, velocity → pass / step-up / block." },
   { actor: "Clover Payments", actorTone: "var(--teal-bright)", title: "Authorize (card-not-present)", detail: "The delegated credential is authorized on Clover's own payment gateway with network tokenization + auth-boost + fraud. This is the CNP authorization — Clover's stack, not a shared gateway." },
   { actor: "Clover Payments", actorTone: "var(--teal-bright)", title: "Capture & settle", detail: "Capture equals the cart total exactly; Clover Rapid-Deposit-eligible settlement funds the merchant." },
   { actor: "Merchant", actorTone: "var(--amber)", title: "Order lands in the dashboard", detail: "A webhook prints the ticket and a new Agent-channel CNP order appears. The merchant did nothing to enable it." },
@@ -19,7 +19,7 @@ const LAYERS = [
   { label: "Mandate / credential service", tone: "var(--teal)", note: "AP2 mandates + Visa/MC agentic tokens" },
   { label: "Agent-Checkout endpoint", tone: "var(--green)", note: "Thin front door on Clover Ecommerce API" },
   { label: "Clover Payments", tone: "var(--teal)", note: "Clover's own gateway — auth · fraud · settlement (existing)" },
-  { label: "Merchant dashboard + agent suite", tone: "oklch(70% 0.15 285)", note: "Agent channel + Concierge / Reorder / Growth" },
+  { label: "Merchant dashboard + agent suite", tone: "var(--violet)", note: "Agent channel + Concierge / Reorder / Growth" },
 ];
 
 export default function HowItWorks() {
@@ -90,7 +90,7 @@ export default function HowItWorks() {
                     <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "var(--green-bright)" }}>{r.clover}</td>
                     <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "var(--teal-bright)" }}>{r.pay}</td>
                     <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "var(--text-dim)" }}>{r.core}</td>
-                    <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "oklch(82% 0.13 285)" }}>{r.rail}</td>
+                    <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "var(--violet)" }}>{r.rail}</td>
                     <td style={{ padding: "0.6rem 0.8rem", borderBottom: "1px solid var(--hairline)", color: "var(--text-dim)" }}>{r.agent}</td>
                   </tr>
                 ))}

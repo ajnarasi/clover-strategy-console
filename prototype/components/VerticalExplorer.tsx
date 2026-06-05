@@ -4,7 +4,7 @@ import { useState } from "react";
 import { VERTICALS, TIER_LABEL, type Vertical } from "@/lib/foundry";
 
 const toneColor = (t: string) =>
-  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "oklch(83% 0.13 285)" : t === "red" ? "oklch(80% 0.16 25)" : "var(--green-bright)";
+  t === "teal" ? "var(--teal-bright)" : t === "amber" ? "var(--amber)" : t === "violet" ? "var(--violet-bright)" : t === "red" ? "var(--red)" : "var(--green-bright)";
 
 export function VerticalExplorer() {
   const [sel, setSel] = useState<Vertical>(VERTICALS[0]);
@@ -23,7 +23,7 @@ export function VerticalExplorer() {
                 const active = sel.id === v.id;
                 return (
                   <button key={v.id} onClick={() => setSel(v)} aria-pressed={active}
-                    style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: "pointer", borderRadius: 6, padding: "0.4rem 0.6rem", border: `1px solid ${active ? toneColor(v.tone) : "var(--hairline-strong)"}`, background: active ? "oklch(22% 0.05 158 / 0.7)" : "transparent", color: active ? "var(--text)" : "var(--text-dim)" }}>
+                    style={{ display: "inline-flex", alignItems: "center", gap: "0.4rem", cursor: "pointer", borderRadius: 6, padding: "0.4rem 0.6rem", border: `1px solid ${active ? toneColor(v.tone) : "var(--hairline-strong)"}`, background: active ? "var(--tint-green)" : "transparent", color: active ? "var(--text)" : "var(--text-dim)" }}>
                     <span style={{ color: toneColor(v.tone) }}>{v.glyph}</span>
                     <span className="mono" style={{ fontSize: "0.68rem", fontWeight: 600 }}>{v.label}</span>
                   </button>

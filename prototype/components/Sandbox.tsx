@@ -28,7 +28,7 @@ export function Sandbox() {
           <span className="eyebrow">Routing mix · {usd(SANDBOX_TICKET_CENTS)} ticket</span>
           <div role="group" aria-label="Region" style={{ display: "inline-flex", gap: 4, padding: 4, borderRadius: 8, border: "1px solid var(--hairline-strong)" }}>
             {SANDBOX_REGIONS.map((r) => (
-              <button key={r} onClick={() => setRegion(r)} aria-pressed={region === r} className="mono" style={{ cursor: "pointer", border: "none", borderRadius: 5, padding: "0.3rem 0.7rem", fontSize: "0.7rem", fontWeight: 700, color: region === r ? "oklch(10% 0.01 158)" : "var(--text-dim)", background: region === r ? "linear-gradient(120deg,var(--green),var(--teal))" : "transparent" }}>{r}</button>
+              <button key={r} onClick={() => setRegion(r)} aria-pressed={region === r} className="mono" style={{ cursor: "pointer", border: "none", borderRadius: 5, padding: "0.3rem 0.7rem", fontSize: "0.7rem", fontWeight: 700, color: region === r ? "var(--on-accent)" : "var(--text-dim)", background: region === r ? "linear-gradient(120deg,var(--green),var(--teal))" : "transparent" }}>{r}</button>
             ))}
           </div>
         </div>

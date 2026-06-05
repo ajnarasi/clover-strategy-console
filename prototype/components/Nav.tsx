@@ -37,7 +37,7 @@ export function Nav() {
     padding: "0.32rem 0.5rem",
     borderRadius: 3,
     textDecoration: "none",
-    color: active ? "oklch(13% 0.02 158)" : "var(--text-dim)",
+    color: active ? "var(--on-accent)" : "var(--text-dim)",
     background: active ? "linear-gradient(120deg, var(--green), var(--teal))" : "transparent",
     transition: "color 150ms, background 150ms",
     whiteSpace: "nowrap",
@@ -48,7 +48,7 @@ export function Nav() {
       style={{
         position: "sticky", top: 0, zIndex: 50,
         backdropFilter: "blur(20px) saturate(1.3)", WebkitBackdropFilter: "blur(20px) saturate(1.3)",
-        background: "oklch(11% 0.018 158 / 0.82)", borderBottom: "1px solid var(--hairline-strong)",
+        background: "var(--glass-strong)", borderBottom: "1px solid var(--hairline-strong)",
       }}
     >
       <div className="wrap" style={{ display: "flex", alignItems: "center", justifyContent: "space-between", minHeight: 58, gap: "1rem" }}>
