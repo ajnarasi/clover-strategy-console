@@ -72,7 +72,7 @@ export default function Home() {
           ))}
         </div>
         <div style={{ marginTop: "2rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
-          <Link className="btn primary" href="/thesis">Read the PayFac-underneath thesis →</Link>
+          <Link className="btn primary" href="/thesis">Read the layer-underneath thesis →</Link>
           <Link className="btn" href="/cnp-model">Run the CNP growth model →</Link>
         </div>
       </section>

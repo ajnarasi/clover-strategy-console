@@ -8,9 +8,9 @@ export default function Thesis() {
     <>
       <PageHead
         n="02"
-        eyebrow="PayFac-Underneath"
+        eyebrow="The Layer Underneath"
         title={<>Clover sits <span className="gradient-text">underneath</span> agentic commerce — the whole base, agent-ready, zero merchant work.</>}
-        lead="Ripper's insight: Stripe won the API era; the AI era is won by whoever puts the embedded layer underneath, so the builder does nothing. Replit×Razorpay proved it for vibe-coders. Clover already is that layer for ~910K merchants."
+        lead="Ripper's playbook: Stripe won the API era; the AI era is won by whoever puts the embedded payments layer underneath, so the builder does nothing (Replit×Razorpay proved it for vibe-coders). Clover isn't a payment facilitator — it's the platform — but it can play exactly that role: the acceptance layer already wired to ~910K merchants on Fiserv's rails. We expose it to agents."
       />
 
       {/* the gap */}

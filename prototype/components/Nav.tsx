@@ -63,7 +63,7 @@ export function Nav() {
         </Link>
 
         <span className="nav-tag mono" aria-hidden style={{ fontSize: "0.6rem", letterSpacing: "0.16em", textTransform: "uppercase", color: "var(--text-faint)" }}>
-          Two engines · grow Clover CNP
+          Agentic commerce · grow Clover CNP
         </span>
 
         <button
@@ -96,7 +96,7 @@ export function Nav() {
             return (
               <span key={r.href}>
                 {groupBreak && (
-                  <div className="mono" style={{ fontSize: "0.6rem", letterSpacing: "0.16em", color: "var(--teal)", padding: "0.7rem 0.4rem 0.3rem" }}>
+                  <div className="mono" style={{ fontSize: "0.74rem", fontWeight: 700, letterSpacing: "0.1em", color: r.track === "demand" ? "var(--green)" : "var(--violet)", padding: "0.8rem 0.4rem 0.4rem" }}>
                     {r.track === "demand" ? "▸ AGENTIC DEMAND" : "▸ STOREFRONT SUPPLY"}
                   </div>
                 )}
@@ -122,10 +122,10 @@ export function Nav() {
           border-top: 1px solid var(--hairline);
         }
         .nav-group {
-          font-family: var(--font-mono); font-size: 0.6rem; font-weight: 700;
-          letter-spacing: 0.16em; text-transform: uppercase; color: var(--green);
+          font-family: var(--font-mono); font-size: 0.82rem; font-weight: 700;
+          letter-spacing: 0.08em; text-transform: uppercase; color: var(--green);
           display: inline-flex; align-items: center; gap: 0.34rem;
-          padding: 0 0.45rem 0 0.1rem;
+          padding: 0 0.5rem 0 0.1rem;
         }
         .nav-group span[aria-hidden] { color: var(--teal); }
         .nav-group-supply { color: var(--violet); margin-left: 0.1rem; }

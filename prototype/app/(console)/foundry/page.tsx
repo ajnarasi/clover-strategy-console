@@ -17,7 +17,7 @@ export default function Foundry() {
     <>
       <PageHead
         n="11"
-        eyebrow="Foundry · Clover Payments Lab"
+        eyebrow="Foundry · Acquisition funnel"
         title={<><span className="gradient-text">{LAB.headline}</span></>}
         lead={LAB.sub}
       />
@@ -34,6 +34,19 @@ export default function Foundry() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      {/* where Foundry fits — acquisition funnel, additive to the demand engine */}
+      <section className="wrap section" style={{ paddingTop: "var(--space-section)", paddingBottom: 0 }}>
+        <Reveal>
+          <Card className="pad-lg frame" style={{ borderRadius: "var(--radius-xl)", background: "linear-gradient(150deg, var(--tint-violet), var(--tint-teal))" }}>
+            <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", flexWrap: "wrap" }}>
+              <Eyebrow>Where Foundry fits</Eyebrow>
+              <Pill tone="violet">Acquisition funnel · additive</Pill>
+            </div>
+            <p style={{ fontSize: "var(--text-h3)", fontFamily: "var(--font-display)", lineHeight: 1.32, margin: "1rem 0 0", letterSpacing: "-0.01em", maxWidth: 940 }}>{LAB.funnel}</p>
+          </Card>
+        </Reveal>
       </section>
 
       {/* AI onboarding track */}
@@ -142,7 +155,7 @@ export default function Foundry() {
         </div>
         <div style={{ marginTop: "2rem", display: "flex", gap: "0.8rem", flexWrap: "wrap" }}>
           <Link className="btn primary" href="/onboarding">▶ Onboard a merchant →</Link>
-          <Link className="btn" href="/">The demand engine →</Link>
+          <Link className="btn" href="/">Feeds the demand engine →</Link>
         </div>
       </section>
     </>

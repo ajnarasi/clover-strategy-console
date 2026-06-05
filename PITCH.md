@@ -1,6 +1,6 @@
 # In the Agent Channel, Clover Is a No-Show
 
-**A pitch to Clover (a Fiserv company) leadership: make Clover the PayFac underneath agentic commerce, and turn the whole merchant base into card-not-present volume.**
+**A pitch to Clover (a Fiserv company) leadership: make Clover the acceptance layer underneath agentic commerce, and turn the whole merchant base into card-not-present volume.**
 
 Owner: Ajay Narasimmamoorthy, Senior FinTech PM
 
@@ -29,9 +29,9 @@ So the standards are open, the rails are signed, and a direct competitor is alre
 
 ## 3. What we're proposing, in plain words
 
-**Make Clover the PayFac underneath agentic commerce.**
+**Make Clover the acceptance layer underneath agentic commerce.**
 
-Clover is already the payment facilitator for its base: it boards the merchants, holds the catalog, runs the settlement rail, and owns the compliance relationship. That is exactly the stack an AI agent needs to transact with a store. We are not asking merchants to build anything. We expose what Clover already has, on the merchant's behalf, so that **any** AI agent — ChatGPT, Gemini, Copilot — can discover a Clover merchant, place an order, and pay, with **zero merchant work**.
+A quick precision, because it matters in the room: Clover is **not** a payment facilitator in the Square/Stripe sense (it doesn't board sub-merchants under its own master MID). Clover is the **commerce platform** — it holds the catalog, runs payment acceptance (`clover.js`, the charges API), and, on **Fiserv's** acquiring rails, sits in the settlement and compliance flow for its base. That platform is exactly the stack an AI agent needs to transact with a store — so for the agent, Clover *plays the PayFac role* even though it isn't one. That is the layer we expose. We are not asking merchants to build anything. We expose what Clover already has, on the merchant's behalf, so that **any** AI agent — ChatGPT, Gemini, Copilot — can discover a Clover merchant, place an order, and pay, with **zero merchant work**.
 
 The default is **opt-out, not opt-in.** Following Shopify's lead, every eligible Clover merchant is agent-ready by default; a merchant who doesn't want it can turn it off. This is the single most important design decision in the pitch, because it's the difference between a feature a few hundred merchants adopt and a channel the whole base lives in.
 
@@ -128,7 +128,7 @@ A note on what we are *not* claiming: there is **no** Fiserv–American Express 
 - **Default:** Opt-out for the pilot cohort, so we learn what the on-by-default world actually looks like.
 - **Gate Phase 2 on real volume.** Phase 2 — the full merchant agent suite (Concierge, Reorder, Growth) and base-wide rollout — gets funded only if Phase 1 produces real, measured CNP volume across the three mechanisms. No volume, no Phase 2. We earn the rollout with data, not a slide.
 
-**The bet is small and the asymmetry is large.** We are exposing assets Clover already owns, on rails Fiserv already signed, to a channel a direct competitor has already proven. The downside is a quarter of focused work on ~50 merchants. The upside is being the PayFac underneath every agent order for ~910K merchants — and not being a no-show in the channel where the next decade of commerce gets initiated.
+**The bet is small and the asymmetry is large.** We are exposing assets Clover already owns, on rails Fiserv already signed, to a channel a direct competitor has already proven. The downside is a quarter of focused work on ~50 merchants. The upside is being the acceptance layer underneath every agent order for ~910K merchants — and not being a no-show in the channel where the next decade of commerce gets initiated.
 
 We have the catalog. We have the rail. We have the credential. We have the compliance. The only thing we're missing is the on switch. Let's flip it.
 

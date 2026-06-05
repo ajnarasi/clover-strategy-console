@@ -1,8 +1,9 @@
 /* ============================================================================
    Clover Payments Lab — the Foundry reimagined in ripper.dev's mold.
    Ripper: "AI payments that run themselves." Autonomous onboarding, checkout,
-   declines, disputes; an embedded PayFac UNDERNEATH AI dev-tools. Port: Ripper
-   sits under the vibe-coders; Clover IS the PayFac for ~900K SMBs. The Lab turns
+   declines, disputes; an embedded payments layer UNDERNEATH AI dev-tools. Port:
+   Ripper sits under the vibe-coders; Clover plays that role for ~900K SMBs (it's
+   the platform on Fiserv's rails, not a PayFac). The Lab turns
    Clover's stack into an AI-native surface — merchants onboard by chatting,
    generate a checkout from a prompt, and let copilots wire + run payments. All
    on Clover Gateway + Clover Payment. Same agenda as Foundry (stand up Clover
@@ -18,8 +19,10 @@ export type Tone = "green" | "teal" | "amber" | "red" | "violet";
 export const LAB = {
   headline: "clover payments that run themselves.",
   sub: "onboarding, checkout, declines and disputes — handled by clover copilots while the merchant ships product. describe it, clover builds it, clover runs it.",
+  funnel:
+    "Foundry is the acquisition funnel — not a second bet. Every store it stands up is born card-not-present and agent-ready, a brand-new merchant that flows straight into the demand network. It's additive to the demand engine, on the same Clover acceptance layer — the on-ramp that mints the merchants the agent channel then transacts.",
   thesis:
-    "Ripper put an embedded PayFac underneath the AI dev-tools so a developer never touches a merchant account. Clover already IS that PayFac — for ~900K boarded SMBs. The Lab makes Clover AI-native: a merchant onboards by chatting, generates a Clover checkout from a sentence, and lets copilots wire the backend and run declines, disputes and settlement — never a dashboard.",
+    "Ripper put an embedded payments layer underneath the AI dev-tools so a developer never touches a merchant account. Clover isn't a PayFac — it's the platform — but it already plays that role for ~910K boarded SMBs: the acceptance layer they never have to think about. The Lab makes Clover AI-native: a merchant onboards by chatting, generates a Clover checkout from a sentence, and lets copilots wire the backend and run declines, disputes and settlement — never a dashboard.",
 };
 
 export const HERO_STATS = [

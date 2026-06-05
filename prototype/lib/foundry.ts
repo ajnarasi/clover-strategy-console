@@ -1,5 +1,6 @@
 /* ============================================================================
-   Foundry — the Clover Integration Agent (supply-side engine).
+   Foundry — the Clover Integration Agent (the acquisition funnel that mints
+   born-agentic CNP merchants — additive to the demand engine).
    A platform-agnostic, CLI-driven, vertical-aware agent that stands up a full
    e-commerce system on Clover. Grounded in the Clover API research:
    Clover gives payments + catalog + orders PRIMITIVES but no "store" — Foundry
@@ -20,7 +21,7 @@ export type ExistingPlatform = "none" | "shopify" | "woocommerce";
 export const FOUNDRY_HEADLINE = "Clover gives a merchant payments, catalog and orders — but no store.";
 
 export const FOUNDRY_SUB =
-  "Foundry is the missing layer: a CLI-driven, vertical-aware Integration Agent that stands up a complete online store on Clover in minutes — storefront, payments, inventory sync, the vertical modules Clover lacks, and a merchant agent suite — and can bridge to Shopify or WooCommerce. Describe your business, get a working Clover-powered store. Every new store is a new card-not-present merchant.";
+  "Foundry is the missing layer: a CLI-driven, vertical-aware Integration Agent that stands up a complete online store on Clover in minutes — storefront, payments, inventory sync, the vertical modules Clover lacks, and a merchant agent suite — and can bridge to Shopify or WooCommerce. Describe your business, get a working Clover-powered store. Every new store is a new card-not-present merchant — born agent-ready and fed straight into the demand network. This is the acquisition funnel, additive to the demand engine.";
 
 export const FOUNDRY_WEDGE = [
   { title: "Clover has the primitives, not the store", tone: "green" as const,
@@ -404,5 +405,5 @@ export const FOUNDRY_GROWTH = [
   { stat: "POS-first", label: "Clover today", note: "Huge in-person base, weak online attach — the gap Square exploits.", tone: "amber" as const },
   { stat: "13", label: "Verticals enabled", note: "From restaurant to nonprofit — one agent, archetype-driven, Clover's strength gradient.", tone: "green" as const },
   { stat: "minutes", label: "Zero-to-store", note: "An in-person Clover merchant becomes an omnichannel CNP merchant in minutes.", tone: "teal" as const },
-  { stat: "+CNP", label: "New merchant = new CNP", note: "Every store Foundry stands up is a brand-new card-not-present merchant, born agent-ready.", tone: "violet" as const },
+  { stat: "+CNP", label: "New merchant = new CNP", note: "Every store Foundry stands up is a brand-new card-not-present merchant, born agent-ready — flowing straight into the demand network.", tone: "violet" as const },
 ];

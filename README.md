@@ -2,9 +2,9 @@
 
 Executive pitch pack + working console for Clover (Fiserv) leadership. Owner: **Ajay Narasimmamoorthy**.
 
-> **Two engines, one goal — grow Clover card-not-present volume:**
-> 1. **Demand** — make the existing ~910K merchant base transactable by AI agents (ChatGPT/Gemini/Copilot), with zero merchant work. *In the agent channel, Clover is a no-show; we make it the default.*
-> 2. **Supply — Foundry, the Clover Integration Agent** — a CLI-driven, vertical-aware agent that stands up brand-new online stores for Clover's POS-only merchants, each born card-not-present and agent-ready.
+> **One engine + its on-ramp — grow Clover card-not-present volume:**
+> 1. **Demand (the engine)** — make the existing ~910K merchant base transactable by AI agents (ChatGPT/Gemini/Copilot), with zero merchant work. *In the agent channel, Clover is a no-show; we make it the default.*
+> 2. **Foundry (the acquisition funnel)** — a CLI-driven, vertical-aware agent that stands up brand-new online stores for Clover's POS-only merchants, each born card-not-present and agent-ready. **Additive to the demand engine: it mints the merchants the agent channel then transacts.**
 
 > **Platform note:** Clover runs on **its own payment stack** (`clover.js`, `/v1/charges`, Apple/Google Pay, ACH) and is a **separate Fiserv platform from CommerceHub/Carat** — it does **not** use CommerceHub APIs. Auth/fraud/settlement here are Clover's own rails; only the network agentic credentials (Visa/MC) and open standards (ACP/AP2) are partnered.
 
@@ -50,7 +50,7 @@ Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to 
 
 ## Console tabs (two tracks)
 
-**Agentic demand:** `01 No-Show` · `02 Thesis (PayFac-underneath)` · `03 How It Works` · `04 Live Demo` (agent-checkout simulator) · `05 Agent Suite` (7 agents; 2 real) · `06 Merchant Cockpit` · `07 CNP Model` (interactive) · `08 Landscape` · `09 Build vs Partner` (interactive) · `10 Roadmap & Ask`.
+**Agentic demand:** `01 No-Show` · `02 Thesis (the layer underneath)` · `03 How It Works` · `04 Live Demo` (agent-checkout simulator) · `05 Agent Suite` (7 agents; 2 real) · `06 Merchant Cockpit` · `07 CNP Model` (interactive) · `08 Landscape` · `09 Build vs Partner` (interactive) · `10 Roadmap & Ask`.
 **Storefront supply — the Clover Payments Lab (ripper.dev-style):** `11 Lab` (the hub — “clover payments that run themselves”) · `12 Onboarding` (conversational onboarding copilot → live automation trace) · `13 Gen Checkout` (prompt → Clover checkout + embed) · `14 Checkout Copilot` (chat → conversation-gated backend pipeline) · `15 Connect` (Shopify connector). The Visual Builder + CLI Launch are reachable from the Lab hub.
 
 ### Two ways a merchant launches (both simulated, both Clover Gateway + Clover Payment)

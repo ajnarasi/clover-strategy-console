@@ -10,8 +10,8 @@ How to present the console (port 5187) cold, in ~12 minutes, or record a Loom. O
 ## 1 · The No-Show [1:00]
 Land the gap with the four stats: **910K merchants, $0 agent-channel CNP, Shopify +11× AI orders, 2 signed rails.** Toggle the dead-end meter today→2027. *So-what:* "The demand is real and growing; right now it routes to whoever is agent-ready — and a direct competitor already is."
 
-## 2 · PayFac-Underneath [1:15]
-Read the crux card: **the rails are signed; the merchant surface is missing.** Walk the four pillars fast, then the before/after flip. *So-what:* "We're not inventing a protocol or waiting on the industry. Clover already is the PayFac — we expose it. Zero merchant work, opt-out by default."
+## 2 · The Layer Underneath [1:15]
+Read the crux card: **the rails are signed; the merchant surface is missing.** Walk the four pillars fast, then the before/after flip. *So-what:* "We're not inventing a protocol or waiting on the industry. Clover already is the acceptance layer — we just expose it to agents. Zero merchant work, opt-out by default." *(If asked: Clover is the platform, not literally a PayFac — but for the agent it plays exactly that role.)*
 
 ## 3 · How It Works [1:15]
 Press **Play** on the sequence. Point at the architecture list: only the feed projection and the agent endpoint are new — auth/fraud/settlement is the same proven Clover payment rail (Clover's own gateway, independent of CommerceHub). *So-what:* "This is an extension of a rail we run today, not a greenfield build. That's why it's a 90-day pilot, not a program."

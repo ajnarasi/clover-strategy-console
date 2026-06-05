@@ -9,7 +9,7 @@ export const HEADLINE =
   "In the agent channel, Clover is a no-show.";
 
 export const SUBHEAD =
-  "We make Clover the PayFac underneath agentic commerce — the entire merchant base transactable by any AI agent, with zero merchant work — and give every merchant its own commerce agents. Every agent order is card-not-present.";
+  "We make Clover the acceptance layer underneath agentic commerce — the entire merchant base transactable by any AI agent, with zero merchant work — and give every merchant its own commerce agents. Every agent order is card-not-present.";
 
 /** The crux of the ask: Fiserv already signed the rails — the merchant surface is missing. */
 export const THE_GAP =
