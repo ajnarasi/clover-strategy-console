@@ -1,0 +1,27 @@
+{
+  "name": "clover-shopify-connector",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Real bidirectional connector between a Clover (sandbox) merchant and a Shopify development store — catalog + inventory + order sync, plus a Clover-powered headless checkout.",
+  "scripts": {
+    "verify": "tsx src/cli.ts verify",
+    "pull:clover": "tsx src/cli.ts pull-clover",
+    "pull:shopify": "tsx src/cli.ts pull-shopify",
+    "sync:clover-to-shopify": "tsx src/cli.ts clover-to-shopify",
+    "sync:shopify-to-clover": "tsx src/cli.ts shopify-to-clover",
+    "sync:inventory": "tsx src/cli.ts inventory",
+    "checkout:clover": "tsx src/cli.ts checkout",
+    "storefront": "tsx src/storefront.ts",
+    "help": "tsx src/cli.ts help"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.7",
+    "zod": "^3.24.1"
+  },
+  "devDependencies": {
+    "tsx": "^4.19.2",
+    "@types/node": "^22.10.5",
+    "typescript": "^5.7.3"
+  }
+}
