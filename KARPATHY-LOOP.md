@@ -90,6 +90,14 @@ Built two merchant-launch paths, both simulated, both ending in Clover payments:
 
 Build green (30 routes); both flows + checkout re-verified end-to-end; no horizontal overflow 375–1440.
 
+## Round 6 — Foundry reimagined as ripper.dev (the Clover Payments Lab)
+
+Researched ripper.dev's eight `/demo/*` flows (verbatim, from the live bundles) and rebuilt the supply track as **"clover payments that run themselves."** Key correction the research forced: ripper's *checkout-chat* is a **merchant build copilot** (chat → conversation-gated backend stages), **not** shopper-chat-to-buy — so the Lab is merchant copilots; the demand track already owns shopper-agentic.
+
+Built (faithful to ripper's signature patterns): **Lab hub** (`/foundry` — hero swagger, hero stats `0/100%/<3s/24/7`, AI-Onboarding + Ops-Lab tiles, a persistent Payments Copilot); **Onboarding Copilot** (`/onboarding` — chat thread drives a live timestamped automation trace → provisioned Clover stack); **Generative Checkout** (`/gen-checkout` — prompt → themed Clover checkout preview + embed snippet); **Checkout Copilot** (`/checkout-chat` — chat unlocks a 5-stage backend pipeline: brand→recipe→callbacks→settlement→A/B). Shared `CopilotChat` + `ChatFlow` (chat-drives-panel) primitives. Everything on Clover Gateway + Clover Payment; nav reworked to Lab/Onboarding/Gen Checkout/Checkout Copilot/Connect.
+
+**Eval (ECC + WCAG 2.2 AA + SuperClaude):** fixed same round — CRITICAL: the Generative-Checkout *light-theme* preview used dark-mode tokens + accent-as-text on a light surface (≈2:1) → made the preview foreground theme-aware (explicit dark colors + a darkened price on light). HIGH: added an `aria-live` status for generation + a copied-state label; renamed the chat speaker type `shopper→user` (the copilots are merchant-facing); moved the typing indicator out of the live region (`aria-relevant="additions"`, `aria-hidden`). MEDIUM: LabCopilot unmount-timer cleanup; a `busy` guard on quick-replies/send while typing; `--text-mute` micro-labels lifted to `--text-faint`. Build green (33 routes); onboarding trace (6/6), gated stages (5/5) and gen-checkout (preview+embed) re-verified.
+
 ## Residual flags (left honest)
 1. **910K / $300B** — re-pull from latest Fiserv earnings (currently a secondary aggregator).
 2. **AOV & orderable-base mix** — replace model inputs with Clover internal data.

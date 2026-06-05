@@ -7,7 +7,7 @@ export default function Connect() {
   return (
     <>
       <PageHead
-        n="13"
+        n="15"
         eyebrow="Version 1 · Shopify Connector"
         title={<>Keep Shopify. <span className="gradient-text">Pay with Clover.</span></>}
         lead="For merchants already on Shopify: the connector bridges the Shopify catalog, inventory and orders to Clover, then installs Clover Gateway + Clover Payment on checkout. Same storefront — Clover-powered card-not-present payments. Pick a store and connect it."

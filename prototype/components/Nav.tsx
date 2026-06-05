@@ -17,10 +17,11 @@ export const ROUTES: Route[] = [
   { href: "/landscape", label: "Landscape", n: "08", track: "demand" },
   { href: "/build-vs-partner", label: "Build/Partner", n: "09", track: "demand" },
   { href: "/roadmap", label: "Roadmap", n: "10", track: "demand" },
-  { href: "/foundry", label: "Foundry", n: "11", track: "supply" },
-  { href: "/builder", label: "Builder", n: "12", track: "supply" },
-  { href: "/connect", label: "Connect", n: "13", track: "supply" },
-  { href: "/launch", label: "Launch", n: "14", track: "supply" },
+  { href: "/foundry", label: "Lab", n: "11", track: "supply" },
+  { href: "/onboarding", label: "Onboarding", n: "12", track: "supply" },
+  { href: "/gen-checkout", label: "Gen Checkout", n: "13", track: "supply" },
+  { href: "/checkout-chat", label: "Checkout Copilot", n: "14", track: "supply" },
+  { href: "/connect", label: "Connect", n: "15", track: "supply" },
 ];
 
 export function Nav() {

@@ -51,7 +51,7 @@ Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to 
 ## Console tabs (two tracks)
 
 **Agentic demand:** `01 No-Show` · `02 Thesis (PayFac-underneath)` · `03 How It Works` · `04 Live Demo` (agent-checkout simulator) · `05 Agent Suite` (7 agents; 2 real) · `06 Merchant Cockpit` · `07 CNP Model` (interactive) · `08 Landscape` · `09 Build vs Partner` (interactive) · `10 Roadmap & Ask`.
-**Storefront supply:** `11 Foundry` (the Integration Agent) · `12 Builder` (Clover-native store builder) · `13 Connect` (Shopify connector) · `14 Launch` (the `clover init` CLI build).
+**Storefront supply — the Clover Payments Lab (ripper.dev-style):** `11 Lab` (the hub — “clover payments that run themselves”) · `12 Onboarding` (conversational onboarding copilot → live automation trace) · `13 Gen Checkout` (prompt → Clover checkout + embed) · `14 Checkout Copilot` (chat → conversation-gated backend pipeline) · `15 Connect` (Shopify connector). The Visual Builder + CLI Launch are reachable from the Lab hub.
 
 ### Two ways a merchant launches (both simulated, both Clover Gateway + Clover Payment)
 - **`12 Builder` — build completely on Clover.** Name + vertical + theme → a full website that runs entirely on Clover (storefront, **Clover Gateway**, **Clover Payment**, inventory, agents). Publishes to a live demo store.
