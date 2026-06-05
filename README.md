@@ -51,7 +51,13 @@ Or via CLI: `npm i -g vercel && cd prototype && vercel --prod` (set the root to 
 ## Console tabs (two tracks)
 
 **Agentic demand:** `01 No-Show` · `02 Thesis (PayFac-underneath)` · `03 How It Works` · `04 Live Demo` (agent-checkout simulator) · `05 Agent Suite` (7 agents; 2 real) · `06 Merchant Cockpit` · `07 CNP Model` (interactive) · `08 Landscape` · `09 Build vs Partner` (interactive) · `10 Roadmap & Ask`.
-**Storefront supply:** `11 Foundry` (the Integration Agent) · `12 Launch` (the live `clover init` CLI build simulator).
+**Storefront supply:** `11 Foundry` (the Integration Agent) · `12 Builder` (Clover-native store builder) · `13 Connect` (Shopify connector) · `14 Launch` (the `clover init` CLI build).
+
+### Two ways a merchant launches (both simulated, both Clover Gateway + Clover Payment)
+- **`12 Builder` — build completely on Clover.** Name + vertical + theme → a full website that runs entirely on Clover (storefront, **Clover Gateway**, **Clover Payment**, inventory, agents). Publishes to a live demo store.
+- **`13 Connect` — keep Shopify, pay with Clover.** Bidirectional catalog/inventory/order sync (Shopify ⇄ Clover), then **Clover Gateway + Clover Payment** installed on checkout. Opens the Clover-powered Shopify store (`/store/<vertical>?platform=shopify`).
+- Each of the **13 demo stores** (`/store/<vertical>`) has a faithful **two-stage Clover checkout**: ① Clover Gateway tokenizes the card → ② Clover Payment authorizes & settles (`/v1/charges`, CNP). WCAG 2.2 AA (focus-trapped modal, Escape-to-close, `aria-live`, reduced-motion-safe).
+- The **real** (credential-driven) connector + a Clover-powered headless storefront live in [`integrations/shopify-clover/`](integrations/shopify-clover) — see its `SHOPIFY-CLOVER-SETUP.md`.
 
 ## Headline facts (HIGH confidence — full sourcing in RESEARCH-BRIEF.md)
 

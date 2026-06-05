@@ -29,8 +29,8 @@
   /* ---- text ---- */
   --text: oklch(97% 0.005 160);
   --text-dim: oklch(80% 0.02 160);
-  --text-faint: oklch(65% 0.025 160);
-  --text-mute: oklch(55% 0.03 160);
+  --text-faint: oklch(72% 0.022 160);  /* lifted for AA at small sizes */
+  --text-mute: oklch(64% 0.025 160);   /* lifted for AA at small sizes */
 
   /* ---- typography ---- */
   --font-display: var(--font-sora), system-ui, sans-serif;

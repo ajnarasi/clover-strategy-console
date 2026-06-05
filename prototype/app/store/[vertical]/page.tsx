@@ -15,9 +15,10 @@ export async function generateMetadata({ params }: { params: Promise<{ vertical:
     : { title: "Store" };
 }
 
-export default async function StorePage({ params }: { params: Promise<{ vertical: string }> }) {
+export default async function StorePage({ params, searchParams }: { params: Promise<{ vertical: string }>; searchParams: Promise<{ platform?: string }> }) {
   const { vertical } = await params;
+  const { platform } = await searchParams;
   const v = verticalById(vertical);
   if (!v) notFound();
-  return <StoreTemplate vertical={v} />;
+  return <StoreTemplate vertical={v} platform={platform === "shopify" ? "shopify" : "clover"} />;
 }

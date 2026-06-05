@@ -42,6 +42,29 @@ export default function Foundry() {
         </div>
       </section>
 
+      {/* two ways to launch */}
+      <section className="wrap section" style={{ paddingTop: 0 }}>
+        <Eyebrow>Two ways to launch — both end on Clover</Eyebrow>
+        <div className="grid grid-2" style={{ marginTop: "1.6rem" }}>
+          <Reveal>
+            <Card hover className="frame" style={{ height: "100%" }}>
+              <Pill tone="green">Version 2 · build on Clover</Pill>
+              <h3 style={{ margin: "1rem 0 0.6rem", fontSize: "var(--text-lg)" }}>Clover Store Builder</h3>
+              <p className="dim" style={{ margin: 0 }}>Merchant has no store yet. Name + vertical + theme → a complete website running <strong style={{ color: "var(--text)" }}>completely on Clover</strong>: storefront, Clover Gateway, Clover Payment, inventory, agents.</p>
+              <Link className="btn primary" href="/builder" style={{ marginTop: "1.2rem" }}>Open the builder →</Link>
+            </Card>
+          </Reveal>
+          <Reveal delay={80}>
+            <Card hover className="frame" style={{ height: "100%" }}>
+              <Pill tone="teal">Version 1 · Shopify connector</Pill>
+              <h3 style={{ margin: "1rem 0 0.6rem", fontSize: "var(--text-lg)" }}>Shopify × Clover</h3>
+              <p className="dim" style={{ margin: 0 }}>Merchant is already on Shopify. The connector syncs catalog, inventory and orders, then installs <strong style={{ color: "var(--text)" }}>Clover Gateway + Clover Payment</strong> on checkout — same storefront, Clover-powered payments.</p>
+              <Link className="btn" href="/connect" style={{ marginTop: "1.2rem" }}>Open the connector →</Link>
+            </Card>
+          </Reveal>
+        </div>
+      </section>
+
       {/* 13 verticals + store requirements */}
       <section className="wrap section" style={{ paddingTop: 0 }}>
         <Eyebrow>13 verticals — pick one to see its store requirements</Eyebrow>

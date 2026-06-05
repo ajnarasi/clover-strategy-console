@@ -6,7 +6,7 @@ export default function Launch() {
   return (
     <>
       <PageHead
-        n="12"
+        n="14"
         eyebrow="Launch · clover init"
         title={<>Describe your business. <span className="gradient-text">Get a working store.</span></>}
         lead="A merchant runs one command and states their vertical. Foundry's orchestrator plans a dynamic build DAG, the agent crew stands up the storefront, payments, inventory sync and the vertical modules Clover lacks — and can bridge an existing Shopify or WooCommerce store. Pick a vertical and run it."

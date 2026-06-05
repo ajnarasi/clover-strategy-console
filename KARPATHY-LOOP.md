@@ -75,6 +75,21 @@ Fixes applied: rewrote the moat as **assembly + boarded base, 12–18-month repl
 - **ECC (design + WCAG 2.2 AA):** pass — focus-visible, reduced-motion, no-autoplay, `aria-live`, contrast ≥ 4.5:1, SVG labeled, no horizontal overflow 375–1440.
 - **SuperClaude (strategy):** pass — enablement-first, partner-the-rails, narrow tribe, gated monetization; the one *intentional* unresolved tension ("is the consumer job real yet?") is left visible and answered by the kill/scale gate, not papered over.
 
+## Round 5 — two simulated store versions + Clover Gateway / Clover Payment
+
+Built two merchant-launch paths, both simulated, both ending in Clover payments:
+- **Builder** (`/builder`) — Clover-native store builder; publish a complete website on Clover.
+- **Connect** (`/connect`) — simulated Shopify connector (bidirectional catalog/inventory/order sync) → Clover-powered Shopify store (`/store/[vertical]?platform=shopify`).
+- Upgraded the shared checkout to an explicit **two-stage Clover Gateway → Clover Payment** flow (tokenize → authorize/settle). Added a `platform` prop threaded store → checkout.
+
+**Eval (ECC frontend-design + WCAG 2.2 AA + SuperClaude):** a review pass surfaced real blockers, fixed same round:
+- CRITICAL — checkout modal had no focus trap / Escape / initial-focus-restore, and processing/done weren't announced. Added a focus-trap + Escape + focus-restore effect, unmount timer cleanup, and `role="status" aria-live` on both transient panels. *(Verified: Escape closes; pay completes.)*
+- HIGH — wallet buttons lacked accessible names (added `aria-label` + amount) and a visible focus border.
+- HIGH — builder's vertical/swatch buttons had no disabled-state visual during publish (added opacity/cursor); added `aria-live` publish status.
+- MEDIUM — lifted `--text-faint`/`--text-mute` tokens and swapped micro-labels to `--teal-bright`/`--text-faint` to clear AA at small sizes; keyed cart by name; gated tip on `!isBooking`; removed a dead import.
+
+Build green (30 routes); both flows + checkout re-verified end-to-end; no horizontal overflow 375–1440.
+
 ## Residual flags (left honest)
 1. **910K / $300B** — re-pull from latest Fiserv earnings (currently a secondary aggregator).
 2. **AOV & orderable-base mix** — replace model inputs with Clover internal data.
